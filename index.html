@@ -230,23 +230,31 @@
 
     .audio-popover {
       position: absolute;
-      top: 44px;
+      top: calc(100% + 8px);
       left: 0;
-      width: 225px;
-      padding: 12px 14px;
+      width: min(86vw, 245px);
+      padding: 13px 15px;
       border-radius: 14px;
-      background: rgba(4, 22, 17, 0.94);
-      border: 1px solid rgba(212, 175, 55, 0.38);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      background: rgba(4, 22, 17, 0.96);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
       backdrop-filter: blur(16px);
       display: none;
       flex-direction: column;
-      gap: 10px;
-      z-index: 40;
+      gap: 11px;
+      z-index: 45;
     }
 
     .audio-popover.open {
       display: flex;
+    }
+
+    .audio-mix-note {
+      font-size: 0.72rem;
+      color: #9ec0b0;
+      line-height: 1.45;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      padding-top: 7px;
     }
 
     .vol-row {
@@ -453,7 +461,7 @@
     }
 
     .shield-layer {
-      opacity: 0.16;
+      opacity: 0.28;
       transition: opacity 0.75s ease, filter 0.75s ease;
     }
 
@@ -673,7 +681,7 @@
 
     .hero-title {
       font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 3.3vw, 2.25rem);
+      font-size: clamp(1.32rem, 4.4vw, 2.2rem);
       font-weight: 700;
       color: var(--gold-bright);
       text-align: center;
@@ -683,11 +691,11 @@
     }
 
     .hero-desc {
-      font-size: clamp(0.94rem, 2vw, 1.06rem);
+      font-size: clamp(0.92rem, 2.8vw, 1.06rem);
       color: #e4eee8;
       text-align: center;
       max-width: 780px;
-      margin: 0 auto 18px;
+      margin: 0 auto 16px;
       line-height: 1.8;
     }
 
@@ -872,17 +880,19 @@
       border-radius: 13px;
       background: rgba(3, 18, 13, 0.68);
       border-right: 3px solid var(--gold);
-      font-size: 0.95rem;
+      font-size: clamp(0.9rem, 2.7vw, 0.98rem);
       color: #eef5f0;
       margin-bottom: 12px;
+      line-height: 1.65;
     }
 
     .challenge-question {
       font-family: var(--font-serif);
-      font-size: clamp(1.12rem, 2.5vw, 1.38rem);
+      font-size: clamp(1.12rem, 3.6vw, 1.42rem);
       font-weight: 700;
       color: var(--gold-bright);
       margin-bottom: 14px;
+      line-height: 1.55;
     }
 
     .options-list {
@@ -894,14 +904,15 @@
     .option-btn {
       width: 100%;
       text-align: right;
-      padding: 13px 16px;
+      padding: 13px 15px;
       border-radius: 13px;
       border: 1px solid rgba(255, 255, 255, 0.18);
       background: rgba(5, 28, 21, 0.72);
       color: var(--text-main);
       font-family: var(--font-sans);
-      font-size: 0.94rem;
+      font-size: clamp(0.88rem, 2.6vw, 0.96rem);
       font-weight: 500;
+      line-height: 1.55;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -1176,24 +1187,47 @@
         padding: 6px 10px 16px;
       }
       .glass-card {
-        padding: 16px 15px;
+        padding: 16px 14px;
       }
       .sovereign-svg {
-        aspect-ratio: 1000 / 500;
+        aspect-ratio: 1000 / 480;
+        min-height: 195px;
       }
       .sky-telemetry-dock {
         padding: 8px 10px;
       }
       .toast-msg {
-        font-size: 0.79rem;
+        font-size: 0.84rem;
+      }
+      .map-flash-card {
+        margin: 0 8px 10px;
+        padding: 10px 12px;
+      }
+      .map-flash-text {
+        font-size: 0.88rem;
+      }
+      .legal-cite-pill {
+        font-size: 0.8rem;
+      }
+      .map-guide-hint {
+        font-size: 0.82rem;
+        padding: 6px 12px;
+      }
+      .btn-primary, .btn-secondary {
+        width: 100%;
+        font-size: 0.94rem;
+        padding: 12px 16px;
       }
       .brand-pill {
-        font-size: 0.72rem;
-        padding: 6px 10px;
+        font-size: 0.78rem;
+        padding: 6px 11px;
       }
       .audio-btn, .sources-btn {
-        font-size: 0.73rem;
-        padding: 6px 10px;
+        font-size: 0.78rem;
+        padding: 6px 11px;
+      }
+      .card-preview-quote {
+        font-size: 1.12rem;
       }
     }
   </style>
@@ -1202,10 +1236,8 @@
   <canvas id="skyCanvas"></canvas>
   <div class="radar-grid"></div>
 
-  <!-- Background Music Element (Place optional Saudi national music file path inside src="..." below) -->
-  <audio id="bgMusic" loop preload="auto">
-    <!-- ضع هنا مسار ملف الموسيقى الوطنية السعودية لاحقاً، مثال: src="national-theme.mp3" -->
-  </audio>
+  <!-- Background Music Element (Loaded from local bg-music.mp3 and mixed via Web Audio GainNodes) -->
+  <audio id="bgMusic" src="bg-music.mp3" loop preload="auto" crossorigin="anonymous"></audio>
 
   <!-- Persistent Top HUD -->
   <header class="top-hud">
@@ -1232,13 +1264,14 @@
           <input id="masterVol" type="range" min="0" max="100" value="85" />
         </div>
         <div class="vol-row">
-          <div class="vol-row-head"><span>الموسيقى / الخلفية</span><span id="musicVal">25%</span></div>
-          <input id="musicVol" type="range" min="0" max="100" value="25" />
+          <div class="vol-row-head"><span>الموسيقى الوطنية</span><span id="musicVal">35%</span></div>
+          <input id="musicVol" type="range" min="0" max="100" value="35" />
         </div>
         <div class="vol-row">
-          <div class="vol-row-head"><span>مؤثرات الاعتراض</span><span id="sfxVal">80%</span></div>
+          <div class="vol-row-head"><span>مؤثرات الحماية</span><span id="sfxVal">80%</span></div>
           <input id="sfxVol" type="range" min="0" max="100" value="80" />
         </div>
+        <div class="audio-mix-note">تُضبط مستويات الصوت برمجياً داخل الموقع مباشرة بمعزل عن أزرار الجهاز.</div>
       </div>
     </div>
   </header>
@@ -1367,20 +1400,20 @@
 
         <!-- Progressive 4 Sovereign Shields (Light up during Stage 3 & Stage 4) -->
         <g id="shieldAir" class="shield-layer">
-          <path d="M180,175 Q500,55 820,175" fill="none" stroke="#22c55e" stroke-width="2.2" stroke-dasharray="6 5" />
-          <text x="500" y="72" text-anchor="middle" fill="#86efac" font-size="13" font-weight="700">درع السيادة الجوية</text>
+          <path d="M180,175 Q500,55 820,175" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="6 5" />
+          <text x="500" y="66" text-anchor="middle" fill="#86efac" font-size="18" font-weight="700">درع السيادة الجوية</text>
         </g>
         <g id="shieldSea" class="shield-layer">
-          <path d="M25,355 Q195,326 375,365" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="5 4" />
-          <text x="200" y="414" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">درع الممر البحري والمياه الإقليمية</text>
+          <path d="M25,355 Q195,326 375,365" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 4" />
+          <text x="200" y="416" text-anchor="middle" fill="#7dd3fc" font-size="18" font-weight="700">درع الممر البحري والمياه الإقليمية</text>
         </g>
         <g id="shieldLand" class="shield-layer">
-          <path d="M320,334 L665,334" stroke="#d4af37" stroke-width="3" stroke-linecap="round" />
-          <text x="492" y="358" text-anchor="middle" fill="#f5da7d" font-size="13" font-weight="700">درع الإقليم البري والنظام العام</text>
+          <path d="M320,334 L665,334" stroke="#d4af37" stroke-width="3.2" stroke-linecap="round" />
+          <text x="492" y="364" text-anchor="middle" fill="#f5da7d" font-size="18" font-weight="700">درع الإقليم البري والنظام العام</text>
         </g>
         <g id="shieldCyber" class="shield-layer">
-          <rect x="642" y="335" width="335" height="86" rx="12" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="7 5" />
-          <text x="820" y="414" text-anchor="middle" fill="#86efac" font-size="13" font-weight="700">درع السيادة السيبرانية</text>
+          <rect x="642" y="335" width="335" height="86" rx="12" fill="none" stroke="#22c55e" stroke-width="2.2" stroke-dasharray="7 5" />
+          <text x="820" y="416" text-anchor="middle" fill="#86efac" font-size="18" font-weight="700">درع السيادة السيبرانية</text>
         </g>
 
         <!-- Full Golden Sovereign Dome (Stage 4 & 5) -->
@@ -1392,42 +1425,41 @@
         <!-- Golden Connection Beam Layer (Stage 1) -->
         <g id="beamLayer"></g>
 
-        <!-- Four Interactive Right Nodes (Stage 1 & Persistent Landmarks) -->
+        <!-- Four Interactive Right Nodes (Stage 1 & Persistent Landmarks - Enlarged for Mobile Legibility) -->
         <!-- 1: Air -->
         <g class="map-node" data-right="air" tabindex="0" role="button" aria-label="حرية الطيران والتنقل">
-          <circle class="map-node-ring" cx="270" cy="118" r="22" fill="none" stroke="#d4af37" stroke-width="1.5" />
-          <circle cx="270" cy="118" r="17" fill="rgba(5, 34, 25, 0.88)" stroke="#f5da7d" stroke-width="2" />
-          <!-- Civilian Plane Glyph -->
-          <path d="M261,118 L278,118 M268,111 L273,118 L268,125 M262,115 L264,118 L262,121" stroke="#f5da7d" stroke-width="1.9" stroke-linecap="round" fill="none" />
-          <rect x="200" y="141" width="140" height="24" rx="12" fill="rgba(4,24,18,0.85)" stroke="#d4af37" stroke-opacity="0.45" />
-          <text x="270" y="157" text-anchor="middle" fill="#f7fbf8" font-size="12" font-weight="600">حرية الطيران والتنقل</text>
+          <circle class="map-node-ring" cx="270" cy="112" r="28" fill="none" stroke="#d4af37" stroke-width="1.8" />
+          <circle cx="270" cy="112" r="21" fill="rgba(5, 34, 25, 0.9)" stroke="#f5da7d" stroke-width="2.2" />
+          <path d="M259,112 L280,112 M268,103 L274,112 L268,121 M260,108 L263,112 L260,116" stroke="#f5da7d" stroke-width="2.2" stroke-linecap="round" fill="none" />
+          <rect x="158" y="140" width="224" height="36" rx="18" fill="rgba(4,24,18,0.92)" stroke="#d4af37" stroke-opacity="0.65" stroke-width="1.5" />
+          <text x="270" y="164" text-anchor="middle" fill="#f7fbf8" font-size="18.5" font-weight="600">حرية الطيران والتنقل</text>
         </g>
 
         <!-- 2: Sea -->
         <g class="map-node" data-right="sea" tabindex="0" role="button" aria-label="أمن التجارة والملاحة">
-          <circle class="map-node-ring" cx="185" cy="316" r="22" fill="none" stroke="#d4af37" stroke-width="1.5" />
-          <circle cx="185" cy="316" r="17" fill="rgba(5, 34, 25, 0.88)" stroke="#f5da7d" stroke-width="2" />
-          <path d="M176,317 L194,317 L190,323 L180,323 Z M185,309 L185,317" stroke="#f5da7d" stroke-width="1.8" stroke-linecap="round" fill="none" />
-          <rect x="115" y="266" width="140" height="24" rx="12" fill="rgba(4,24,18,0.85)" stroke="#d4af37" stroke-opacity="0.45" />
-          <text x="185" y="282" text-anchor="middle" fill="#f7fbf8" font-size="12" font-weight="600">أمن التجارة والملاحة</text>
+          <circle class="map-node-ring" cx="170" cy="320" r="28" fill="none" stroke="#d4af37" stroke-width="1.8" />
+          <circle cx="170" cy="320" r="21" fill="rgba(5, 34, 25, 0.9)" stroke="#f5da7d" stroke-width="2.2" />
+          <path d="M159,321 L181,321 L176,329 L164,329 Z M170,311 L170,321" stroke="#f5da7d" stroke-width="2.1" stroke-linecap="round" fill="none" />
+          <rect x="58" y="256" width="224" height="36" rx="18" fill="rgba(4,24,18,0.92)" stroke="#d4af37" stroke-opacity="0.65" stroke-width="1.5" />
+          <text x="170" y="280" text-anchor="middle" fill="#f7fbf8" font-size="18.5" font-weight="600">أمن التجارة والملاحة</text>
         </g>
 
         <!-- 3: Land -->
         <g class="map-node" data-right="land" tabindex="0" role="button" aria-label="السكينة العامة وأمن المدن">
-          <circle class="map-node-ring" cx="500" cy="248" r="22" fill="none" stroke="#d4af37" stroke-width="1.5" />
-          <circle cx="500" cy="248" r="17" fill="rgba(5, 34, 25, 0.88)" stroke="#f5da7d" stroke-width="2" />
-          <path d="M492,253 L492,246 L500,240 L508,246 L508,253 Z" stroke="#f5da7d" stroke-width="1.8" fill="none" stroke-linejoin="round" />
-          <rect x="422" y="272" width="156" height="24" rx="12" fill="rgba(4,24,18,0.85)" stroke="#d4af37" stroke-opacity="0.45" />
-          <text x="500" y="288" text-anchor="middle" fill="#f7fbf8" font-size="12" font-weight="600">السكينة العامة وأمن المدن</text>
+          <circle class="map-node-ring" cx="500" cy="244" r="28" fill="none" stroke="#d4af37" stroke-width="1.8" />
+          <circle cx="500" cy="244" r="21" fill="rgba(5, 34, 25, 0.9)" stroke="#f5da7d" stroke-width="2.2" />
+          <path d="M490,251 L490,242 L500,234 L510,242 L510,251 Z" stroke="#f5da7d" stroke-width="2.1" fill="none" stroke-linejoin="round" />
+          <rect x="380" y="274" width="240" height="36" rx="18" fill="rgba(4,24,18,0.92)" stroke="#d4af37" stroke-opacity="0.65" stroke-width="1.5" />
+          <text x="500" y="298" text-anchor="middle" fill="#f7fbf8" font-size="18.5" font-weight="600">السكينة العامة وأمن المدن</text>
         </g>
 
         <!-- 4: Cyber -->
         <g class="map-node" data-right="cyber" tabindex="0" role="button" aria-label="أمن الخدمات والبيانات">
-          <circle class="map-node-ring" cx="818" cy="306" r="22" fill="none" stroke="#d4af37" stroke-width="1.5" />
-          <circle cx="818" cy="306" r="17" fill="rgba(5, 34, 25, 0.88)" stroke="#f5da7d" stroke-width="2" />
-          <path d="M812,306 L818,300 L824,306 L818,312 Z M818,297 L818,315 M809,306 L827,306" stroke="#22c55e" stroke-width="1.7" fill="none" />
-          <rect x="748" y="256" width="140" height="24" rx="12" fill="rgba(4,24,18,0.85)" stroke="#d4af37" stroke-opacity="0.45" />
-          <text x="818" y="272" text-anchor="middle" fill="#f7fbf8" font-size="12" font-weight="600">أمن الخدمات والبيانات</text>
+          <circle class="map-node-ring" cx="826" cy="306" r="28" fill="none" stroke="#d4af37" stroke-width="1.8" />
+          <circle cx="826" cy="306" r="21" fill="rgba(5, 34, 25, 0.9)" stroke="#f5da7d" stroke-width="2.2" />
+          <path d="M819,306 L826,299 L833,306 L826,313 Z M826,295 L826,317 M815,306 L837,306" stroke="#22c55e" stroke-width="2" fill="none" />
+          <rect x="714" y="242" width="224" height="36" rx="18" fill="rgba(4,24,18,0.92)" stroke="#d4af37" stroke-opacity="0.65" stroke-width="1.5" />
+          <text x="826" y="266" text-anchor="middle" fill="#f7fbf8" font-size="18.5" font-weight="600">أمن الخدمات والبيانات</text>
         </g>
 
         <!-- Dynamic Sky Interception FX Layer -->
@@ -1609,40 +1641,67 @@
         air: {
           title: 'حرية الطيران والتنقل',
           guard: 'الثغر الجوي',
+          shieldId: 'shieldAir',
           desc: 'طائرات مدنية تعبر بأمان تحت مظلة سيادة جوية لا تغفل.',
           legal: 'السند الرسمي: م (2) من نظام الطيران المدني السعودي وم (1) من اتفاقية شيكاغو (1944) — «السيادة الكاملة والحصرية/المطلقة على الفضاء الجوي».',
-          x1: 270, y1: 118, x2: 500, y2: 72
+          x1: 270, y1: 112, x2: 500, y2: 68
         },
         sea: {
           title: 'أمن التجارة والملاحة',
           guard: 'الثغر البحري',
+          shieldId: 'shieldSea',
           desc: 'موانئ وممرات بحرية مفتوحة للعالم بحماية بحرية راسخة.',
           legal: 'السند الرسمي: م (4 و5) من نظام المناطق البحرية السعودي وم (2) من اتفاقية قانون البحار (1982) — «تمتد سيادة المملكة إلى بحرها الإقليمي (12 ميلاً بحرياً)».',
-          x1: 185, y1: 316, x2: 180, y2: 374
+          x1: 170, y1: 320, x2: 180, y2: 374
         },
         land: {
           title: 'السكينة العامة وأمن المدن',
           guard: 'الثغر البري',
+          shieldId: 'shieldLand',
           desc: 'استقرار الحياة والمدارس والمنازل ثمرةُ رباطٍ على الحدود.',
           legal: 'السند الرسمي: م (34 و36) من النظام الأساسي للحكم وم (1 و2) من نظام أمن الحدود (م/26 لعام 1394هـ) — «توفر الدولة الأمن لجميع مواطنيها والمقيمين على إقليمها».',
-          x1: 500, y1: 248, x2: 492, y2: 334
+          x1: 500, y1: 244, x2: 492, y2: 334
         },
         cyber: {
           title: 'أمن الخدمات والبيانات',
           guard: 'الثغر السيبراني',
+          shieldId: 'shieldCyber',
           desc: 'حماية البنية الرقمية والمؤسسات من الاختراق العابر للحدود.',
           legal: 'السند الرسمي: م (3) من تنظيم الهيئة الوطنية للأمن السيبراني وم (2) من نظام مكافحة جرائم المعلوماتية — «حماية المصالح الحيوية والبنى التحتية الحساسة».',
-          x1: 818, y1: 306, x2: 820, y2: 378
+          x1: 826, y1: 306, x2: 820, y2: 378
         }
       };
 
-      const SKY_SHIELD_TOASTS = [
-        'حكمٌ فوريّ واجب النفاذ — تمّ تحييد الاختراق العابر وحفظ السيادة الجوية!',
-        'رُفض الاختراق شكلاً وموضوعاً.. كل اعتداءٍ على مجالنا الجوي باطلٌ بقوة السيادة!',
-        'تصدٍّ مشروع! حماة الثغور يصونون نطاق السيادة لتستمر الحقوق بأمان.',
-        'أنت تتابع مهامك.. ومنظومة الحماية الجوية تُنهي التهديد الآن فوق أفقك.',
-        'تمّ تحييد الهدف المخترق — سيادةُ الأجواء مصونةٌ بحق الدفاع الشرعي.'
-      ];
+      const DOMAIN_STANDBY = {
+        air: { badge: 'الثغر الجوي', text: 'منظومة الرصد والحماية الجوية تراقب الأجواء لصون حركة الطيران المدني...' },
+        sea: { badge: 'الثغر البحري', text: 'حراسة المياه الإقليمية تتابع الممرات البحرية والموانئ على امتداد ١٢ ميلاً بحرياً...' },
+        land: { badge: 'الثغر البري', text: 'منظومة أمن الحدود والنظام العام تصون المدن والسكينة العامة...' },
+        cyber: { badge: 'الثغر السيبراني', text: 'درع الأمن السيبراني يرصد الشبكات لحماية البنى التحتية الحساسة...' }
+      };
+
+      const DOMAIN_TOASTS = {
+        air: [
+          'حكمٌ فوريّ واجب النفاذ — تمّ تحييد الاختراق العابر وحفظ السيادة الجوية!',
+          'رُفض الاختراق شكلاً وموضوعاً.. كل اعتداءٍ على مجالنا الجوي باطلٌ بقوة السيادة!',
+          'أنت تتابع مهامك.. ومنظومة الحماية الجوية تصون خطوط الطيران المدني الآن.',
+          'تمّ تحييد الهدف المخترق — سيادةُ الأجواء مصونةٌ بحق الدفاع الشرعي.'
+        ],
+        sea: [
+          'حراسة المياه الإقليمية: منع تجاوز غير مشروع وحفظ أمن السفن والموانئ التجارية!',
+          'تمّ إحكام الرقابة البحرية ضمن الـ ١٢ ميلاً بحرياً — الممرات الملاحية آمنة ومستقرة.',
+          'تأمين الممر البحري: مرور السفن التجارية محروسٌ بسيادة الدولة على مياهها الإقليمية.'
+        ],
+        land: [
+          'حماية الحدود البرية: إحباط محاولة تسلل وصون السكينة العامة واستقرار المدن!',
+          'إنفاذ نظام أمن الحدود: إحكام الرقابة ومنع الدخول غير المشروع لحفظ الأمن الوطني.',
+          'أنت تتابع مهامك.. وحرّاس الحدود يصونون وحدة الإقليم وأمن المواطنين والمقيمين.'
+        ],
+        cyber: [
+          'درع الأمن السيبراني: احتواء هجوم رقمي قبل وصوله للبنى التحتية الحساسة!',
+          'حماية الفضاء السيبراني الوطني: تمّ عزل الحزم الخبيثة وصون الخدمات الحكومية والبيانات.',
+          'أمن معلوماتي مستدام: استمرّ في عملك.. الأنظمة والبيانات الوطنية محصّنة.'
+        ]
+      };
 
       const SWIFT_RESPONSE_TOASTS = [
         'استجابةٌ خاطفة! درعُ السماء أغلق ملف الاختراق الجوي نهائياً بلا استئناف!',
@@ -1732,6 +1791,8 @@
       // STATE
       // ============================================================
       let currentStage = 1;
+      let selectedStartDomain = null;
+      let activeChallengeQueue = [];
       let currentChallengeIdx = 0;
       let challengeLocked = false;
       let selectedRuleIdx = 0;
@@ -1741,24 +1802,27 @@
       let activeRafs = new Set();
 
       // ============================================================
-      // WEB AUDIO ENGINE & <audio id="bgMusic"> HYBRID CONTROLLER
+      // WEB AUDIO SOFTWARE MIXER + <audio id="bgMusic"> (Hardware-Independent)
       // ============================================================
       const audioState = {
         ctx: null,
         masterGain: null,
         musicGain: null,
         sfxGain: null,
+        mediaSource: null,
+        mediaConnected: false,
+        bgAudioActive: false,
         droneStarted: false,
         droneNodes: [],
         muted: false,
         masterVol: 0.85,
-        musicVol: 0.25,
+        musicVol: 0.35,
         sfxVol: 0.80,
         noiseBuffer: null
       };
 
       const bgMusicEl = document.getElementById('bgMusic');
-      bgMusicEl.volume = 0.25;
+      bgMusicEl.volume = 0.35;
 
       function ensureAudioContext() {
         if (!audioState.ctx) {
@@ -1773,7 +1837,19 @@
           audioState.sfxGain.connect(audioState.masterGain);
           audioState.masterGain.connect(audioState.ctx.destination);
 
-          // Pre-build long brown/pink textured noise buffer for realistic atmospheric shield chimes & sonic sweep
+          // Route HTMLAudioElement through Web Audio GainNodes on http/https so software sliders mix independently of device volume buttons
+          if (window.location.protocol !== 'file:' && !audioState.mediaConnected) {
+            try {
+              audioState.mediaSource = audioState.ctx.createMediaElementSource(bgMusicEl);
+              audioState.mediaSource.connect(audioState.musicGain);
+              audioState.mediaConnected = true;
+              bgMusicEl.volume = 1.0; // GainNodes control real software level
+            } catch (_) {
+              audioState.mediaConnected = false;
+            }
+          }
+
+          // Pre-build long brown/pink textured noise buffer for realistic atmospheric shield effects
           const sr = audioState.ctx.sampleRate;
           const len = sr * 2.5;
           const buf = audioState.ctx.createBuffer(1, len, sr);
@@ -1796,28 +1872,51 @@
       function applyAudioVolumes() {
         const effMaster = audioState.muted ? 0 : audioState.masterVol;
         if (audioState.masterGain && audioState.ctx) {
-          audioState.masterGain.gain.setTargetAtTime(effMaster, audioState.ctx.currentTime, 0.05);
-          audioState.musicGain.gain.setTargetAtTime(audioState.musicVol, audioState.ctx.currentTime, 0.05);
-          audioState.sfxGain.gain.setTargetAtTime(audioState.sfxVol, audioState.ctx.currentTime, 0.05);
+          audioState.masterGain.gain.setTargetAtTime(effMaster, audioState.ctx.currentTime, 0.03);
+          audioState.musicGain.gain.setTargetAtTime(audioState.musicVol, audioState.ctx.currentTime, 0.03);
+          audioState.sfxGain.gain.setTargetAtTime(audioState.sfxVol, audioState.ctx.currentTime, 0.03);
         }
-        bgMusicEl.volume = audioState.muted ? 0 : Math.min(1, audioState.masterVol * audioState.musicVol);
+        if (audioState.mediaConnected) {
+          bgMusicEl.volume = 1.0;
+          bgMusicEl.muted = audioState.muted;
+        } else {
+          bgMusicEl.muted = audioState.muted;
+          bgMusicEl.volume = audioState.muted ? 0 : Math.min(1, audioState.masterVol * audioState.musicVol);
+        }
+      }
+
+      function stopAmbientDroneFallback() {
+        if (!audioState.droneStarted) return;
+        audioState.droneNodes.forEach(({ osc }) => {
+          try { osc.stop(); } catch (_) {}
+        });
+        audioState.droneNodes = [];
+        audioState.droneStarted = false;
       }
 
       function startBackgroundAudio() {
+        if (audioState.muted) return;
         const hasExternalSrc = Boolean(bgMusicEl.getAttribute('src') || bgMusicEl.querySelector('source'));
         if (hasExternalSrc) {
-          bgMusicEl.play().catch(() => startAmbientDroneFallback());
+          if (!bgMusicEl.paused && audioState.bgAudioActive) return;
+          bgMusicEl.play().then(() => {
+            audioState.bgAudioActive = true;
+            stopAmbientDroneFallback();
+            applyAudioVolumes();
+          }).catch(() => {
+            if (!audioState.bgAudioActive) startAmbientDroneFallback();
+          });
           return;
         }
         startAmbientDroneFallback();
       }
 
       function startAmbientDroneFallback() {
+        if (audioState.bgAudioActive) return;
         const ctx = ensureAudioContext();
         if (!ctx || audioState.droneStarted) return;
         audioState.droneStarted = true;
 
-        // Warm low-register sovereign ambient pad (D2 - A2 - F#3 soft fifth drone)
         const freqs = [73.42, 110.0, 146.83];
         freqs.forEach((f, idx) => {
           const osc = ctx.createOscillator();
@@ -2088,27 +2187,31 @@
       const toastBadge = document.getElementById('toastBadge');
       const toastMsg = document.getElementById('toastMsg');
 
-      function showSkyToast(message, type) {
+      function showSkyToast(message, domainKey, badgeOverride) {
         if (toastHideTimer) {
           clearTimeout(toastHideTimer);
           toastHideTimer = null;
         }
         skyToast.classList.remove('visible', 'toast-swift');
-        void skyToast.offsetWidth; // trigger smooth transition
+        void skyToast.offsetWidth;
 
-        if (type === 'swift') {
+        const standby = DOMAIN_STANDBY[domainKey] || DOMAIN_STANDBY.air;
+        if (domainKey === 'air' && badgeOverride === 'swift') {
           skyToast.classList.add('toast-swift');
           toastBadge.textContent = 'استجابة جوية فائقة';
         } else {
-          toastBadge.textContent = 'الحماية الجوية';
+          toastBadge.textContent = badgeOverride || standby.badge;
         }
         toastMsg.textContent = message;
         skyToast.classList.add('visible');
 
         toastHideTimer = setTimeout(() => {
           skyToast.classList.remove('visible', 'toast-swift');
-          toastBadge.textContent = 'الرصد السيادي';
-          toastMsg.textContent = 'الأجواء الوطنية تحت المراقبة المستمرة — #حماة_الثغور';
+          const cur = (currentStage === 3 && activeChallengeQueue[currentChallengeIdx])
+            ? DOMAIN_STANDBY[activeChallengeQueue[currentChallengeIdx].id]
+            : standby;
+          toastBadge.textContent = cur.badge;
+          toastMsg.textContent = cur.text;
           toastHideTimer = null;
         }, 3500);
       }
@@ -2247,7 +2350,7 @@
             if (!boomDone) {
               boomDone = true;
               spawnShockwaveBoom(targetX, targetY, false);
-              showSkyToast(pickRandom(SKY_SHIELD_TOASTS), 'shield');
+              showSkyToast(pickRandom(DOMAIN_TOASTS.air), 'air', 'الحماية الجوية');
             }
           }
         }
@@ -2325,7 +2428,7 @@
             neutralizedDone = true;
             intruderGroup.remove();
             spawnShockwaveBoom(cx, intruderY, true);
-            showSkyToast(pickRandom(SWIFT_RESPONSE_TOASTS), 'swift');
+            showSkyToast(pickRandom(SWIFT_RESPONSE_TOASTS), 'air', 'swift');
           }
 
           if (p < 1) {
@@ -2342,24 +2445,180 @@
         activeRafs.add(id);
       }
 
-      function scheduleNextSkyShield() {
-        if (currentStage !== 3) return;
-        const delay = 10000 + Math.random() * 4000;
-        shieldIntervalTimer = setTimeout(() => {
-          if (currentStage === 3) {
-            triggerSkyShieldIntercept();
-            scheduleNextSkyShield();
-          }
-        }, delay);
+      function playSeaSonarPulse() {
+        if (audioState.muted) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.exponentialRampToValueAtTime(440, now + 0.5);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.24, now + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+        osc.connect(g);
+        g.connect(audioState.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.72);
       }
 
-      function scheduleNextSwiftResponse() {
+      function playCyberFirewallPulse() {
+        if (audioState.muted) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [523.25, 659.25, 987.77].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+          const t = now + idx * 0.06;
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.16, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+          osc.connect(g);
+          g.connect(audioState.sfxGain);
+          osc.start(t);
+          osc.stop(t + 0.28);
+        });
+      }
+
+      function triggerSeaShieldDefense() {
+        // Dedicated Maritime Lane protection wave (x: 40..330, y: 350..410)
+        const intrX = 35;
+        const targetX = 168;
+        const seaY = 376;
+        const dot = createSvgEl('circle', { cx: intrX, cy: seaY, r: 5, fill: '#f87171', filter: 'url(#softGlow)' });
+        const sonarWave = createSvgEl('circle', { cx: 180, cy: 368, r: 8, fill: 'none', stroke: '#38bdf8', 'stroke-width': 2.5, opacity: 0.9 });
+        skyFxLayer.appendChild(dot);
+        skyFxLayer.appendChild(sonarWave);
+        playSeaSonarPulse();
+
+        const start = performance.now();
+        const dur = 1050;
+        let resolved = false;
+        let id = null;
+        function step(now) {
+          const p = Math.max(0, Math.min(1, (now - start) / dur));
+          dot.setAttribute('cx', (intrX + (targetX - intrX) * p).toFixed(1));
+          sonarWave.setAttribute('r', (8 + p * 66).toFixed(1));
+          sonarWave.setAttribute('opacity', Math.max(0, 1 - p).toFixed(2));
+          if (p < 1) {
+            id = requestAnimationFrame(step);
+            activeRafs.add(id);
+          } else {
+            activeRafs.delete(id);
+            dot.remove();
+            sonarWave.remove();
+            if (!resolved) {
+              resolved = true;
+              spawnShockwaveBoom(targetX, seaY, false);
+              showSkyToast(pickRandom(DOMAIN_TOASTS.sea), 'sea', 'الحماية البحرية');
+            }
+          }
+        }
+        id = requestAnimationFrame(step);
+        activeRafs.add(id);
+      }
+
+      function triggerLandShieldDefense() {
+        // Dedicated Land Perimeter defense along ground border (x: 340..640, y: 318..336)
+        const startX = 345;
+        const stopX = 492;
+        const landY = 326;
+        const marker = createSvgEl('circle', { cx: startX, cy: landY, r: 5, fill: '#f87171', filter: 'url(#softGlow)' });
+        const barrier = createSvgEl('line', { x1: 492, y1: 304, x2: 492, y2: 344, stroke: '#f5da7d', 'stroke-width': 3.5, opacity: 0 });
+        skyFxLayer.appendChild(marker);
+        skyFxLayer.appendChild(barrier);
+        playRadarPulse();
+
+        const start = performance.now();
+        const dur = 950;
+        let resolved = false;
+        let id = null;
+        function step(now) {
+          const p = Math.max(0, Math.min(1, (now - start) / dur));
+          marker.setAttribute('cx', (startX + (stopX - startX) * p).toFixed(1));
+          barrier.setAttribute('opacity', Math.min(1, p * 2).toFixed(2));
+          if (p < 1) {
+            id = requestAnimationFrame(step);
+            activeRafs.add(id);
+          } else {
+            activeRafs.delete(id);
+            marker.remove();
+            barrier.remove();
+            if (!resolved) {
+              resolved = true;
+              spawnShockwaveBoom(stopX, landY, false);
+              showSkyToast(pickRandom(DOMAIN_TOASTS.land), 'land', 'حماية الحدود والأمن العام');
+            }
+          }
+        }
+        id = requestAnimationFrame(step);
+        activeRafs.add(id);
+      }
+
+      function triggerCyberShieldDefense() {
+        // Dedicated Cyber Lattice packet containment (x: 680..950, y: 350..405)
+        const pktX = 950;
+        const coreX = 820;
+        const coreY = 378;
+        const packet = createSvgEl('rect', { x: pktX, y: coreY - 4, width: 8, height: 8, rx: 2, fill: '#ef4444', filter: 'url(#softGlow)' });
+        const hexShield = createSvgEl('circle', { cx: coreX, cy: coreY, r: 10, fill: 'none', stroke: '#22c55e', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' });
+        skyFxLayer.appendChild(packet);
+        skyFxLayer.appendChild(hexShield);
+        playCyberFirewallPulse();
+
+        const start = performance.now();
+        const dur = 950;
+        let resolved = false;
+        let id = null;
+        function step(now) {
+          const p = Math.max(0, Math.min(1, (now - start) / dur));
+          packet.setAttribute('x', (pktX + (coreX + 16 - pktX) * p).toFixed(1));
+          hexShield.setAttribute('r', (10 + p * 38).toFixed(1));
+          hexShield.setAttribute('opacity', Math.max(0, 1 - p * 0.7).toFixed(2));
+          if (p < 1) {
+            id = requestAnimationFrame(step);
+            activeRafs.add(id);
+          } else {
+            activeRafs.delete(id);
+            packet.remove();
+            hexShield.remove();
+            if (!resolved) {
+              resolved = true;
+              spawnShockwaveBoom(coreX, coreY, false);
+              showSkyToast(pickRandom(DOMAIN_TOASTS.cyber), 'cyber', 'الحماية السيبرانية');
+            }
+          }
+        }
+        id = requestAnimationFrame(step);
+        activeRafs.add(id);
+      }
+
+      function triggerActiveDomainDefense() {
+        if (currentStage !== 3 || !activeChallengeQueue[currentChallengeIdx]) return;
+        const domainId = activeChallengeQueue[currentChallengeIdx].id;
+        if (domainId === 'air') {
+          triggerSkyShieldIntercept();
+        } else if (domainId === 'sea') {
+          triggerSeaShieldDefense();
+        } else if (domainId === 'land') {
+          triggerLandShieldDefense();
+        } else if (domainId === 'cyber') {
+          triggerCyberShieldDefense();
+        }
+      }
+
+      function scheduleNextDomainDefense() {
         if (currentStage !== 3) return;
-        const delay = 18000 + Math.random() * 6000;
-        swiftTimer = setTimeout(() => {
+        const delay = 9500 + Math.random() * 3500;
+        shieldIntervalTimer = setTimeout(() => {
           if (currentStage === 3) {
-            triggerSwiftShieldPass();
-            scheduleNextSwiftResponse();
+            triggerActiveDomainDefense();
+            scheduleNextDomainDefense();
           }
         }, delay);
       }
@@ -2377,14 +2636,12 @@
 
       function startSkyDefenseLoop() {
         stopSkyDefenseLoop();
-        // Trigger an opening sky protection event quickly so user experiences the live horizon
         shieldIntervalTimer = setTimeout(() => {
           if (currentStage === 3) {
-            triggerSkyShieldIntercept();
-            scheduleNextSkyShield();
+            triggerActiveDomainDefense();
+            scheduleNextDomainDefense();
           }
-        }, 2800);
-        scheduleNextSwiftResponse();
+        }, 2200);
       }
 
       // ============================================================
@@ -2427,6 +2684,7 @@
       function selectRightNode(key) {
         const info = RIGHT_NODES[key];
         if (!info) return;
+        selectedStartDomain = key;
         unlockAndStartAudio();
         playRadarPulse();
 
@@ -2434,14 +2692,19 @@
           node.classList.toggle('is-selected', node.dataset.right === key);
         });
 
+        // Show ONLY the selected domain's shield highlight during Stage 1 exploration
+        document.querySelectorAll('.shield-layer').forEach((sh) => {
+          sh.classList.toggle('active', sh.id === info.shieldId);
+        });
+
         beamLayer.innerHTML = '';
         const beam = createSvgEl('line', {
           x1: info.x1, y1: info.y1, x2: info.x2, y2: info.y2,
-          stroke: '#f5da7d', 'stroke-width': 2.6, class: 'domain-beam',
+          stroke: '#f5da7d', 'stroke-width': 2.8, class: 'domain-beam',
           filter: 'url(#softGlow)'
         });
         const anchorDot = createSvgEl('circle', {
-          cx: info.x2, cy: info.y2, r: 6,
+          cx: info.x2, cy: info.y2, r: 6.5,
           fill: '#22c55e', stroke: '#f5da7d', 'stroke-width': 2
         });
         beamLayer.appendChild(beam);
@@ -2494,34 +2757,51 @@
         }
       }
 
+      function buildChallengeQueue() {
+        if (!selectedStartDomain) {
+          return CHALLENGES.map((c, i) => ({ ...c, orderNum: i + 1 }));
+        }
+        const chosen = CHALLENGES.find((c) => c.id === selectedStartDomain);
+        const rest = CHALLENGES.filter((c) => c.id !== selectedStartDomain);
+        return [chosen, ...rest].map((c, i) => ({ ...c, orderNum: i + 1 }));
+      }
+
       document.getElementById('toStage2Btn').addEventListener('click', () => {
         unlockAndStartAudio();
         playAlarmPulse();
         beamLayer.innerHTML = '';
+        document.querySelectorAll('.shield-layer').forEach((el) => el.classList.remove('active'));
         setStage(2);
       });
 
       document.getElementById('toStage3Btn').addEventListener('click', () => {
         unlockAndStartAudio();
         playRadarPulse();
+        activeChallengeQueue = buildChallengeQueue();
         currentChallengeIdx = 0;
         renderChallenge();
         setStage(3);
       });
 
       function renderChallenge() {
-        const ch = CHALLENGES[currentChallengeIdx];
+        const ch = activeChallengeQueue[currentChallengeIdx] || CHALLENGES[currentChallengeIdx];
         challengeLocked = false;
-        document.getElementById('progressLabel').textContent = `الركن ${currentChallengeIdx + 1} من ${CHALLENGES.length}`;
+        document.getElementById('progressLabel').textContent = `الركن ${currentChallengeIdx + 1} من ${activeChallengeQueue.length}`;
 
         document.querySelectorAll('.progress-step').forEach((el, idx) => {
           el.classList.toggle('done', idx < currentChallengeIdx);
           el.classList.toggle('current', idx === currentChallengeIdx);
         });
 
-        document.getElementById('challengeDomainTag').textContent = ch.domain;
+        const cleanTag = `${RIGHT_NODES[ch.id].guard} (${currentChallengeIdx + 1} من ${activeChallengeQueue.length})`;
+        document.getElementById('challengeDomainTag').textContent = cleanTag;
         document.getElementById('challengeSituation').textContent = ch.situation;
         document.getElementById('challengeQuestion').textContent = ch.question;
+
+        const standby = DOMAIN_STANDBY[ch.id] || DOMAIN_STANDBY.air;
+        skyToast.classList.remove('visible', 'toast-swift');
+        toastBadge.textContent = standby.badge;
+        toastMsg.textContent = standby.text;
 
         const fb = document.getElementById('challengeFeedback');
         fb.className = 'feedback-box';
@@ -2564,15 +2844,15 @@
         fb.className = 'feedback-box show success';
         fb.textContent = ch.success;
 
-        // Celebrate with live protection pulse on completion
-        if (currentChallengeIdx === 0) {
-          triggerSkyShieldIntercept();
-        } else if (currentChallengeIdx === 2) {
+        // Trigger strictly THIS section's own defense animation & telemetry notice
+        if (ch.id === 'air') {
           triggerSwiftShieldPass();
+        } else {
+          triggerActiveDomainDefense();
         }
 
         setTimeout(() => {
-          if (currentChallengeIdx < CHALLENGES.length - 1) {
+          if (currentChallengeIdx < activeChallengeQueue.length - 1) {
             currentChallengeIdx++;
             renderChallenge();
           } else {
@@ -2583,7 +2863,7 @@
             });
             enterStage4();
           }
-        }, 2000);
+        }, 2100);
       }
 
       function enterStage4() {
@@ -2771,6 +3051,7 @@
 
       document.getElementById('restartBtn').addEventListener('click', () => {
         playRadarPulse();
+        selectedStartDomain = null;
         currentChallengeIdx = 0;
         document.querySelectorAll('.shield-layer, #goldenDome').forEach((el) => el.classList.remove('active'));
         document.querySelectorAll('.map-node').forEach((el) => el.classList.remove('is-selected'));
@@ -2806,6 +3087,13 @@
       const audioSettingsBtn = document.getElementById('audioSettingsBtn');
       const audioPopover = document.getElementById('audioPopover');
 
+      // First-gesture auto-start for background national theme (respects mute state)
+      function handleFirstGesture() {
+        unlockAndStartAudio();
+      }
+      document.addEventListener('pointerdown', handleFirstGesture, { once: true, passive: true });
+      document.addEventListener('keydown', handleFirstGesture, { once: true });
+
       audioToggleBtn.addEventListener('click', () => {
         ensureAudioContext();
         audioState.muted = !audioState.muted;
@@ -2813,7 +3101,9 @@
         audioIcon.textContent = audioState.muted ? '🔇' : '🔊';
         audioLabel.textContent = audioState.muted ? 'الصوت مكتوم' : 'الصوت مفعّل';
         applyAudioVolumes();
-        if (!audioState.muted) {
+        if (audioState.muted) {
+          bgMusicEl.pause();
+        } else {
           startBackgroundAudio();
           playRadarPulse();
         }
@@ -2830,22 +3120,35 @@
         }
       });
 
-      document.getElementById('masterVol').addEventListener('input', (e) => {
-        audioState.masterVol = Number(e.target.value) / 100;
-        document.getElementById('masterVal').textContent = `${e.target.value}%`;
+      function onMasterChange(val) {
+        unlockAndStartAudio();
+        audioState.masterVol = Number(val) / 100;
+        document.getElementById('masterVal').textContent = `${val}%`;
         applyAudioVolumes();
-      });
+      }
 
-      document.getElementById('musicVol').addEventListener('input', (e) => {
-        audioState.musicVol = Number(e.target.value) / 100;
-        document.getElementById('musicVal').textContent = `${e.target.value}%`;
+      function onMusicChange(val) {
+        unlockAndStartAudio();
+        audioState.musicVol = Number(val) / 100;
+        document.getElementById('musicVal').textContent = `${val}%`;
         applyAudioVolumes();
-      });
+      }
 
-      document.getElementById('sfxVol').addEventListener('input', (e) => {
-        audioState.sfxVol = Number(e.target.value) / 100;
-        document.getElementById('sfxVal').textContent = `${e.target.value}%`;
+      function onSfxChange(val) {
+        unlockAndStartAudio();
+        audioState.sfxVol = Number(val) / 100;
+        document.getElementById('sfxVal').textContent = `${val}%`;
         applyAudioVolumes();
+      }
+
+      const masterSlider = document.getElementById('masterVol');
+      const musicSlider = document.getElementById('musicVol');
+      const sfxSlider = document.getElementById('sfxVol');
+
+      ['input', 'change'].forEach((evt) => {
+        masterSlider.addEventListener(evt, (e) => onMasterChange(e.target.value));
+        musicSlider.addEventListener(evt, (e) => onMusicChange(e.target.value));
+        sfxSlider.addEventListener(evt, (e) => onSfxChange(e.target.value));
       });
     })();
   </script>
