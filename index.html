@@ -2486,14 +2486,37 @@
       }
 
       function triggerSeaShieldDefense() {
-        // Dedicated Maritime Lane protection wave (x: 40..330, y: 350..410)
-        const intrX = 35;
-        const targetX = 168;
-        const seaY = 376;
-        const dot = createSvgEl('circle', { cx: intrX, cy: seaY, r: 5, fill: '#f87171', filter: 'url(#softGlow)' });
-        const sonarWave = createSvgEl('circle', { cx: 180, cy: 368, r: 8, fill: 'none', stroke: '#38bdf8', 'stroke-width': 2.5, opacity: 0.9 });
-        skyFxLayer.appendChild(dot);
-        skyFxLayer.appendChild(sonarWave);
+        // Active outer-sea interception BEFORE reaching port (x=75..121) or ship (x=136..224)
+        const intrStartX = 12;
+        const interceptX = 64;
+        const seaY = 384;
+        const intrTrail = createSvgEl('line', {
+          x1: intrStartX, y1: seaY, x2: intrStartX, y2: seaY,
+          stroke: '#f87171', 'stroke-width': 2.2, 'stroke-dasharray': '5 4', opacity: 0.85
+        });
+        const intrDot = createSvgEl('circle', {
+          cx: intrStartX, cy: seaY, r: 4.5, fill: '#ef4444', filter: 'url(#softGlow)'
+        });
+
+        const patrolStartX = 148;
+        const patrolStartY = 374;
+        const patrolTrail = createSvgEl('line', {
+          x1: patrolStartX, y1: patrolStartY, x2: patrolStartX, y2: patrolStartY,
+          stroke: '#38bdf8', 'stroke-width': 2.5, opacity: 0.92
+        });
+        const patrolOrb = createSvgEl('circle', {
+          cx: patrolStartX, cy: patrolStartY, r: 4.5, fill: '#f5da7d', filter: 'url(#softGlow)'
+        });
+        const seaBarrier = createSvgEl('line', {
+          x1: interceptX, y1: 356, x2: interceptX, y2: 406,
+          stroke: '#38bdf8', 'stroke-width': 2.6, 'stroke-dasharray': '4 3', opacity: 0
+        });
+
+        skyFxLayer.appendChild(intrTrail);
+        skyFxLayer.appendChild(intrDot);
+        skyFxLayer.appendChild(patrolTrail);
+        skyFxLayer.appendChild(patrolOrb);
+        skyFxLayer.appendChild(seaBarrier);
         playSeaSonarPulse();
 
         const start = performance.now();
@@ -2502,19 +2525,32 @@
         let id = null;
         function step(now) {
           const p = Math.max(0, Math.min(1, (now - start) / dur));
-          dot.setAttribute('cx', (intrX + (targetX - intrX) * p).toFixed(1));
-          sonarWave.setAttribute('r', (8 + p * 66).toFixed(1));
-          sonarWave.setAttribute('opacity', Math.max(0, 1 - p).toFixed(2));
+          const ix = intrStartX + (interceptX - intrStartX) * p;
+          intrDot.setAttribute('cx', ix.toFixed(1));
+          intrTrail.setAttribute('x2', ix.toFixed(1));
+
+          const gp = Math.max(0, Math.min(1, (p - 0.1) / 0.9));
+          const px = patrolStartX + (interceptX - patrolStartX) * gp;
+          const py = patrolStartY + (seaY - patrolStartY) * gp;
+          patrolOrb.setAttribute('cx', px.toFixed(1));
+          patrolOrb.setAttribute('cy', py.toFixed(1));
+          patrolTrail.setAttribute('x2', px.toFixed(1));
+          patrolTrail.setAttribute('y2', py.toFixed(1));
+          seaBarrier.setAttribute('opacity', Math.min(0.95, p * 1.8).toFixed(2));
+
           if (p < 1) {
             id = requestAnimationFrame(step);
             activeRafs.add(id);
           } else {
             activeRafs.delete(id);
-            dot.remove();
-            sonarWave.remove();
+            intrDot.remove();
+            intrTrail.remove();
+            patrolOrb.remove();
+            patrolTrail.remove();
+            seaBarrier.remove();
             if (!resolved) {
               resolved = true;
-              spawnShockwaveBoom(targetX, seaY, false);
+              spawnShockwaveBoom(interceptX, seaY, false);
               showSkyToast(pickRandom(DOMAIN_TOASTS.sea), 'sea', 'الحماية البحرية');
             }
           }
@@ -2524,34 +2560,68 @@
       }
 
       function triggerLandShieldDefense() {
-        // Dedicated Land Perimeter defense along ground border (x: 340..640, y: 318..336)
-        const startX = 345;
-        const stopX = 492;
-        const landY = 326;
-        const marker = createSvgEl('circle', { cx: startX, cy: landY, r: 5, fill: '#f87171', filter: 'url(#softGlow)' });
-        const barrier = createSvgEl('line', { x1: 492, y1: 304, x2: 492, y2: 344, stroke: '#f5da7d', 'stroke-width': 3.5, opacity: 0 });
+        // Active outer-frontier interception strictly OUTSIDE the city skyline (x=348..644)
+        const fromRight = Math.random() > 0.45;
+        const startX = fromRight ? 965 : 225;
+        const interceptX = fromRight ? 732 : 298;
+        const guardStartX = fromRight ? 648 : 344;
+        const landY = 318;
+
+        const intrTrail = createSvgEl('line', {
+          x1: startX, y1: landY, x2: startX, y2: landY,
+          stroke: '#f87171', 'stroke-width': 2.2, 'stroke-dasharray': '5 4', opacity: 0.85
+        });
+        const marker = createSvgEl('circle', {
+          cx: startX, cy: landY, r: 4.5, fill: '#ef4444', filter: 'url(#softGlow)'
+        });
+        const guardTrail = createSvgEl('line', {
+          x1: guardStartX, y1: landY, x2: guardStartX, y2: landY,
+          stroke: '#f5da7d', 'stroke-width': 2.6, opacity: 0.92
+        });
+        const guardOrb = createSvgEl('circle', {
+          cx: guardStartX, cy: landY, r: 4.5, fill: '#22c55e', filter: 'url(#softGlow)'
+        });
+        const barrier = createSvgEl('line', {
+          x1: interceptX, y1: 292, x2: interceptX, y2: 338,
+          stroke: '#f5da7d', 'stroke-width': 3.2, opacity: 0
+        });
+
+        skyFxLayer.appendChild(intrTrail);
         skyFxLayer.appendChild(marker);
+        skyFxLayer.appendChild(guardTrail);
+        skyFxLayer.appendChild(guardOrb);
         skyFxLayer.appendChild(barrier);
-        playRadarPulse();
+        playInterceptorLaunch();
 
         const start = performance.now();
-        const dur = 950;
+        const dur = 1000;
         let resolved = false;
         let id = null;
         function step(now) {
           const p = Math.max(0, Math.min(1, (now - start) / dur));
-          marker.setAttribute('cx', (startX + (stopX - startX) * p).toFixed(1));
+          const mx = startX + (interceptX - startX) * p;
+          marker.setAttribute('cx', mx.toFixed(1));
+          intrTrail.setAttribute('x2', mx.toFixed(1));
+
+          const gp = Math.max(0, Math.min(1, (p - 0.1) / 0.9));
+          const gx = guardStartX + (interceptX - guardStartX) * gp;
+          guardOrb.setAttribute('cx', gx.toFixed(1));
+          guardTrail.setAttribute('x2', gx.toFixed(1));
           barrier.setAttribute('opacity', Math.min(1, p * 2).toFixed(2));
+
           if (p < 1) {
             id = requestAnimationFrame(step);
             activeRafs.add(id);
           } else {
             activeRafs.delete(id);
             marker.remove();
+            intrTrail.remove();
+            guardOrb.remove();
+            guardTrail.remove();
             barrier.remove();
             if (!resolved) {
               resolved = true;
-              spawnShockwaveBoom(stopX, landY, false);
+              spawnShockwaveBoom(interceptX, landY, false);
               showSkyToast(pickRandom(DOMAIN_TOASTS.land), 'land', 'حماية الحدود والأمن العام');
             }
           }
@@ -2561,14 +2631,32 @@
       }
 
       function triggerCyberShieldDefense() {
-        // Dedicated Cyber Lattice packet containment (x: 680..950, y: 350..405)
-        const pktX = 950;
+        // Active outer cyber-firewall interception at x=928 BEFORE reaching the digital core (x=820)
+        const pktStartX = 988;
+        const interceptX = 928;
         const coreX = 820;
         const coreY = 378;
-        const packet = createSvgEl('rect', { x: pktX, y: coreY - 4, width: 8, height: 8, rx: 2, fill: '#ef4444', filter: 'url(#softGlow)' });
-        const hexShield = createSvgEl('circle', { cx: coreX, cy: coreY, r: 10, fill: 'none', stroke: '#22c55e', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' });
+
+        const packet = createSvgEl('rect', {
+          x: pktStartX, y: coreY - 4, width: 8, height: 8, rx: 2,
+          fill: '#ef4444', filter: 'url(#softGlow)'
+        });
+        const firewallBeam = createSvgEl('line', {
+          x1: coreX, y1: coreY, x2: coreX, y2: coreY,
+          stroke: '#22c55e', 'stroke-width': 2.5, opacity: 0.9
+        });
+        const firewallOrb = createSvgEl('circle', {
+          cx: coreX, cy: coreY, r: 4.5, fill: '#f5da7d', filter: 'url(#softGlow)'
+        });
+        const outerWall = createSvgEl('line', {
+          x1: interceptX, y1: 344, x2: interceptX, y2: 410,
+          stroke: '#22c55e', 'stroke-width': 2.6, 'stroke-dasharray': '5 3', opacity: 0
+        });
+
         skyFxLayer.appendChild(packet);
-        skyFxLayer.appendChild(hexShield);
+        skyFxLayer.appendChild(firewallBeam);
+        skyFxLayer.appendChild(firewallOrb);
+        skyFxLayer.appendChild(outerWall);
         playCyberFirewallPulse();
 
         const start = performance.now();
@@ -2577,19 +2665,26 @@
         let id = null;
         function step(now) {
           const p = Math.max(0, Math.min(1, (now - start) / dur));
-          packet.setAttribute('x', (pktX + (coreX + 16 - pktX) * p).toFixed(1));
-          hexShield.setAttribute('r', (10 + p * 38).toFixed(1));
-          hexShield.setAttribute('opacity', Math.max(0, 1 - p * 0.7).toFixed(2));
+          const px = pktStartX + (interceptX - pktStartX) * p;
+          packet.setAttribute('x', px.toFixed(1));
+
+          const fx = coreX + (interceptX - coreX) * p;
+          firewallOrb.setAttribute('cx', fx.toFixed(1));
+          firewallBeam.setAttribute('x2', fx.toFixed(1));
+          outerWall.setAttribute('opacity', Math.min(0.95, p * 1.8).toFixed(2));
+
           if (p < 1) {
             id = requestAnimationFrame(step);
             activeRafs.add(id);
           } else {
             activeRafs.delete(id);
             packet.remove();
-            hexShield.remove();
+            firewallBeam.remove();
+            firewallOrb.remove();
+            outerWall.remove();
             if (!resolved) {
               resolved = true;
-              spawnShockwaveBoom(coreX, coreY, false);
+              spawnShockwaveBoom(interceptX, coreY, false);
               showSkyToast(pickRandom(DOMAIN_TOASTS.cyber), 'cyber', 'الحماية السيبرانية');
             }
           }
@@ -2641,7 +2736,7 @@
             triggerActiveDomainDefense();
             scheduleNextDomainDefense();
           }
-        }, 2200);
+        }, 900);
       }
 
       // ============================================================
@@ -2855,6 +2950,7 @@
           if (currentChallengeIdx < activeChallengeQueue.length - 1) {
             currentChallengeIdx++;
             renderChallenge();
+            startSkyDefenseLoop();
           } else {
             document.getElementById('goldenDome').classList.add('active');
             document.querySelectorAll('.progress-step').forEach((el) => {
