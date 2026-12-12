@@ -1,0 +1,2853 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>حماة الثغور — #حماة_الثغور</title>
+  <meta name="description" content="تجربة تفاعلية في القانون العام ومبدأ إقليمية القانون والسيادة الوطنية عبر الثغور الجوية والبحرية والبرية والسيبرانية." />
+  <meta name="author" content="Hadi Alqahtani" />
+
+  <!-- Open Graph / LinkedIn / WhatsApp / X Link Preview Cover (1200x630) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_SA" />
+  <meta property="og:site_name" content="حماة الثغور" />
+  <meta property="og:url" content="https://hadi-m51.github.io/humaat-althughoor-law/" />
+  <meta property="og:title" content="حماة الثغور — حيثُ يقفُ الثغر.. يبدأ سلطانُ القانون" />
+  <meta property="og:description" content="تجربة تفاعلية موثقة بالأسانيد النظامية والدولية لصون المجال الجوي والممرات البحرية والحدود البرية والفضاء السيبراني." />
+  <meta property="og:image" content="https://hadi-m51.github.io/humaat-althughoor-law/og-cover.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="غلاف حماة الثغور — حيث يقف الثغر يبدأ سلطان القانون" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="حماة الثغور — حيثُ يقفُ الثغر.. يبدأ سلطانُ القانون" />
+  <meta name="twitter:description" content="تجربة تفاعلية موثقة بالأسانيد النظامية والدولية لصون نطاق السيادة الوطنية." />
+  <meta name="twitter:image" content="https://hadi-m51.github.io/humaat-althughoor-law/og-cover.png" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23041f17'/%3E%3Cpath d='M12 46 C12 16 52 16 52 46 Z' fill='none' stroke='%23d4af37' stroke-width='4'/%3E%3Ccircle cx='32' cy='34' r='6' fill='%2322c55e'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #041f17;
+      --bg-mid: #08382a;
+      --bg-alarm: #1b0b11;
+      --gold: #d4af37;
+      --gold-bright: #f5da7d;
+      --emerald-radar: #22c55e;
+      --emerald-soft: rgba(34, 197, 94, 0.22);
+      --danger: #ef4444;
+      --glass-bg: rgba(4, 24, 18, 0.64);
+      --glass-border: rgba(212, 175, 55, 0.34);
+      --text-main: #f3f7f4;
+      --text-muted: #b6cfc3;
+      --font-serif: 'Amiri', Georgia, serif;
+      --font-sans: 'IBM Plex Sans Arabic', Tahoma, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    body {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 18%, #0a4231 0%, #05261c 52%, #03150f 100%);
+      transition: background 0.9s ease, filter 0.7s ease;
+    }
+
+    body.mode-alarm {
+      background: radial-gradient(circle at 50% 20%, #2d0f18 0%, #17080d 55%, #0b0406 100%);
+    }
+
+    body.mode-sovereign {
+      background: radial-gradient(circle at 50% 15%, #0c4d39 0%, #05281e 55%, #031610 100%);
+    }
+
+    /* Fullscreen Ambient Canvas (Stars & Atmospheric Particles) */
+    #skyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle Sovereign Grid Overlay */
+    .radar-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.16;
+      background-image:
+        linear-gradient(to right, rgba(34, 197, 94, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 197, 94, 0.18) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at 50% 35%, black 30%, transparent 82%);
+      -webkit-mask-image: radial-gradient(circle at 50% 35%, black 30%, transparent 82%);
+      transition: opacity 0.6s ease;
+    }
+
+    body.mode-alarm .radar-grid {
+      background-image:
+        linear-gradient(to right, rgba(239, 68, 68, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(239, 68, 68, 0.25) 1px, transparent 1px);
+      opacity: 0.22;
+    }
+
+    /* Top Control Bar (Sticky in-flow so it never overlaps map or telemetry bar) */
+    .top-hud {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 14px 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(180deg, rgba(3, 21, 15, 0.92) 0%, rgba(3, 21, 15, 0.65) 75%, transparent 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .brand-pill, .audio-shell {
+      pointer-events: auto;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(4, 24, 18, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-radar);
+      box-shadow: 0 0 10px var(--emerald-radar);
+      animation: pulseDot 2s infinite;
+    }
+
+    body.mode-alarm .status-dot {
+      background: var(--danger);
+      box-shadow: 0 0 12px var(--danger);
+      animation: pulseDot 0.65s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.38); opacity: 0.65; }
+    }
+
+    .audio-shell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      background: rgba(4, 24, 18, 0.78);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.25s ease;
+    }
+
+    .audio-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .audio-btn.is-muted {
+      border-color: rgba(255, 255, 255, 0.2);
+      color: var(--text-muted);
+    }
+
+    .audio-settings-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(4, 24, 18, 0.78);
+      color: var(--gold-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .audio-settings-btn:hover {
+      border-color: var(--gold);
+      transform: scale(1.05);
+    }
+
+    .audio-popover {
+      position: absolute;
+      top: 44px;
+      left: 0;
+      width: 225px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(4, 22, 17, 0.94);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(16px);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 40;
+    }
+
+    .audio-popover.open {
+      display: flex;
+    }
+
+    .vol-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .vol-row-head {
+      display: flex;
+      justify-content: space-between;
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    .vol-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    /* Docked Defense Telemetry Bar (Non-Overlapping inside Arena Header) */
+    .sky-telemetry-dock {
+      display: none;
+      width: 100%;
+      padding: 10px 14px;
+      background: rgba(2, 16, 12, 0.92);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.24);
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.stage-defense .sky-telemetry-dock {
+      display: flex;
+    }
+
+    .sky-toast {
+      width: 100%;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: rgba(5, 29, 22, 0.78);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.28s ease;
+    }
+
+    .sky-toast.visible {
+      background: rgba(6, 38, 28, 0.94);
+      border-color: rgba(34, 197, 94, 0.65);
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.18);
+    }
+
+    .sky-toast.toast-swift {
+      border-color: rgba(245, 218, 125, 0.85);
+      background: rgba(26, 38, 14, 0.88);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.28);
+    }
+
+    .toast-badge {
+      flex-shrink: 0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.36);
+    }
+
+    .sky-toast.toast-swift .toast-badge {
+      background: rgba(212, 175, 55, 0.24);
+      color: var(--gold-bright);
+      border-color: rgba(212, 175, 55, 0.6);
+    }
+
+    .toast-msg {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #d7ebe0;
+      line-height: 1.45;
+    }
+
+    .sky-toast.visible .toast-msg {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Main Stage Layout */
+    .app-main {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 8px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Persistent Sky & Sovereign Map Arena */
+    .sovereign-arena {
+      position: relative;
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(2, 16, 12, 0.78) 0%, rgba(5, 32, 24, 0.62) 60%, rgba(4, 24, 18, 0.84) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45), inset 0 0 36px rgba(34, 197, 94, 0.08);
+      transition: border-color 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    body.mode-alarm .sovereign-arena {
+      border-color: rgba(239, 68, 68, 0.72);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.62), 0 0 32px rgba(239, 68, 68, 0.22);
+      animation: alarmBorderPulse 1.4s infinite ease-in-out;
+    }
+
+    @keyframes alarmBorderPulse {
+      0%, 100% { box-shadow: 0 20px 55px rgba(0, 0, 0, 0.6), 0 0 18px rgba(239, 68, 68, 0.18); }
+      50% { box-shadow: 0 20px 55px rgba(0, 0, 0, 0.6), 0 0 36px rgba(239, 68, 68, 0.45); }
+    }
+
+    .sovereign-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1000 / 430;
+      user-select: none;
+    }
+
+    /* Interactive Map Nodes */
+    .map-node {
+      cursor: pointer;
+      transition: transform 0.35s ease, filter 0.35s ease, opacity 0.35s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .map-node:hover,
+    .map-node.seq-highlight {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 14px rgba(245, 218, 125, 0.88));
+    }
+
+    .map-node.is-selected {
+      transform: scale(1.08);
+      filter: drop-shadow(0 0 16px rgba(34, 197, 94, 0.9));
+    }
+
+    .map-node.seq-highlight rect {
+      stroke: #f5da7d;
+      stroke-opacity: 1;
+      fill: rgba(14, 56, 41, 0.96);
+    }
+
+    .map-node.seq-highlight circle:nth-of-type(2) {
+      stroke: #ffffff;
+      fill: rgba(212, 175, 55, 0.32);
+    }
+
+    .map-node-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: radarRipple 2.4s infinite ease-out;
+    }
+
+    .map-node.seq-highlight .map-node-ring {
+      stroke: #f5da7d;
+      stroke-width: 2.5;
+      animation: radarRippleStrong 1.2s infinite ease-out;
+    }
+
+    @keyframes radarRipple {
+      0% { transform: scale(0.95); opacity: 0.72; }
+      100% { transform: scale(1.75); opacity: 0; }
+    }
+
+    @keyframes radarRippleStrong {
+      0% { transform: scale(0.95); opacity: 0.95; }
+      100% { transform: scale(2.05); opacity: 0; }
+    }
+
+    .map-guide-hint {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 0 auto 14px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      color: var(--gold-bright);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .shield-layer {
+      opacity: 0.16;
+      transition: opacity 0.75s ease, filter 0.75s ease;
+    }
+
+    .shield-layer.active {
+      opacity: 1;
+      filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.65));
+    }
+
+    .golden-dome-group {
+      opacity: 0;
+      transform: scale(0.96);
+      transform-origin: 500px 360px;
+      transition: opacity 1.1s ease, transform 1.1s ease;
+      pointer-events: none;
+    }
+
+    .golden-dome-group.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .domain-beam {
+      stroke-dasharray: 8 6;
+      animation: beamFlow 1.2s linear infinite;
+    }
+
+    @keyframes beamFlow {
+      to { stroke-dashoffset: -28; }
+    }
+
+    /* Quick Info Card floating on bottom of map in Stage 1 */
+    .map-flash-card {
+      margin: 0 12px 12px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(4, 24, 18, 0.82);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.35s ease;
+    }
+
+    .map-flash-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--gold-bright);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+
+    .map-flash-text {
+      flex: 1;
+      min-width: 220px;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .legal-cite-pill {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .sources-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      background: rgba(4, 24, 18, 0.78);
+      color: var(--gold-bright);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: all 0.22s ease;
+    }
+
+    .sources-btn:hover {
+      border-color: var(--gold-bright);
+      background: rgba(212, 175, 55, 0.16);
+    }
+
+    .legal-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(2, 12, 9, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .legal-modal-backdrop.open {
+      display: flex;
+    }
+
+    .legal-modal {
+      width: min(94vw, 760px);
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 22px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #062a20 0%, #031711 100%);
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      color: var(--text-main);
+    }
+
+    .legal-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.24);
+    }
+
+    .legal-modal-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .legal-modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-bright);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .legal-source-item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(4, 22, 17, 0.72);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      margin-bottom: 10px;
+    }
+
+    .legal-source-item h4 {
+      font-size: 0.92rem;
+      color: var(--gold-bright);
+      margin-bottom: 4px;
+    }
+
+    .legal-source-item p {
+      font-size: 0.85rem;
+      color: #e3eee8;
+      line-height: 1.7;
+    }
+
+    /* Stage Glass Panels */
+    .stage-panel {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: stageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stage-panel.active {
+      display: flex;
+    }
+
+    @keyframes stageEnter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .glass-card {
+      width: 100%;
+      padding: 22px 24px;
+      border-radius: 20px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.38);
+    }
+
+    .glass-card.challenge-card {
+      background: rgba(4, 22, 17, 0.54);
+      border-color: rgba(212, 175, 55, 0.38);
+    }
+
+    .glass-card.alarm-card {
+      background: rgba(31, 9, 15, 0.72);
+      border-color: rgba(239, 68, 68, 0.58);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5), 0 0 28px rgba(239, 68, 68, 0.18);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3.3vw, 2.25rem);
+      font-weight: 700;
+      color: var(--gold-bright);
+      text-align: center;
+      line-height: 1.45;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 18px rgba(212, 175, 55, 0.25);
+    }
+
+    .hero-desc {
+      font-size: clamp(0.94rem, 2vw, 1.06rem);
+      color: #e4eee8;
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 18px;
+      line-height: 1.8;
+    }
+
+    .rights-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      margin-bottom: 18px;
+    }
+
+    .right-pill-btn {
+      padding: 10px 10px;
+      border-radius: 13px;
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      background: rgba(6, 36, 27, 0.72);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .right-pill-btn span.sub {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--gold-bright);
+    }
+
+    .right-pill-btn:hover,
+    .right-pill-btn.active {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.16);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.18);
+    }
+
+    .cta-center {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 26px;
+      border-radius: 14px;
+      border: 1px solid rgba(245, 218, 125, 0.8);
+      background: linear-gradient(135deg, #b88c1e 0%, #d4af37 50%, #e7c760 100%);
+      color: #062118;
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.32);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(212, 175, 55, 0.45);
+    }
+
+    .btn-pulse {
+      animation: goldPulse 2.3s infinite ease-in-out;
+    }
+
+    @keyframes goldPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5), 0 10px 24px rgba(212, 175, 55, 0.28); }
+      50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0), 0 12px 30px rgba(212, 175, 55, 0.46); }
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.44);
+      background: rgba(6, 36, 27, 0.72);
+      color: var(--gold-bright);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(212, 175, 55, 0.16);
+      border-color: var(--gold-bright);
+    }
+
+    /* Stage 2 Alarm */
+    .alarm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #fca5a5;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0 auto 12px;
+    }
+
+    /* Stage 3 Challenge UI */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .progress-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+
+    .progress-steps {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .progress-step {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      transition: background 0.35s ease;
+    }
+
+    .progress-step.done {
+      background: linear-gradient(90deg, var(--emerald-radar), var(--gold));
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.45);
+    }
+
+    .progress-step.current {
+      background: rgba(212, 175, 55, 0.55);
+      animation: stepPulse 1.3s infinite ease-in-out;
+    }
+
+    @keyframes stepPulse {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+
+    .domain-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .field-situation {
+      padding: 12px 15px;
+      border-radius: 13px;
+      background: rgba(3, 18, 13, 0.68);
+      border-right: 3px solid var(--gold);
+      font-size: 0.95rem;
+      color: #eef5f0;
+      margin-bottom: 12px;
+    }
+
+    .challenge-question {
+      font-family: var(--font-serif);
+      font-size: clamp(1.12rem, 2.5vw, 1.38rem);
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 14px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 13px 16px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(5, 28, 21, 0.72);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: all 0.22s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.14);
+    }
+
+    .option-idx {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .option-btn.correct {
+      border-color: var(--emerald-radar);
+      background: rgba(34, 197, 94, 0.22);
+      box-shadow: 0 0 18px rgba(34, 197, 94, 0.22);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.2);
+      animation: btnShake 0.42s ease;
+    }
+
+    @keyframes btnShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(7px); }
+      45% { transform: translateX(-7px); }
+      70% { transform: translateX(4px); }
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 13px;
+      font-size: 0.92rem;
+      line-height: 1.65;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+      animation: stageEnter 0.3s ease;
+    }
+
+    .feedback-box.success {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.48);
+      color: #dcfce7;
+    }
+
+    .feedback-box.hint {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.44);
+      color: #fee2e2;
+    }
+
+    /* Stage 4 Staggered Reveal */
+    .reveal-card {
+      text-align: center;
+      padding: 28px 24px;
+      background: rgba(4, 24, 18, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.52);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45), 0 0 36px rgba(212, 175, 55, 0.16);
+    }
+
+    .stagger-line {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      font-family: var(--font-serif);
+      font-size: clamp(1.16rem, 2.7vw, 1.56rem);
+      color: #f4f7f5;
+      margin-bottom: 10px;
+      line-height: 1.85;
+    }
+
+    .stagger-line.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-line.hashtag {
+      color: var(--gold-bright);
+      font-size: clamp(1.32rem, 3vw, 1.82rem);
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    /* Stage 5 Card Maker */
+    .maker-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      margin-bottom: 7px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      background: rgba(3, 18, 13, 0.82);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .text-input:focus {
+      border-color: var(--gold-bright);
+    }
+
+    .maxim-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .maxim-btn {
+      text-align: right;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(4, 24, 18, 0.72);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .maxim-btn strong {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--gold-bright);
+      margin-bottom: 3px;
+    }
+
+    .maxim-btn span {
+      font-size: 0.82rem;
+      color: #d6e4dc;
+      line-height: 1.5;
+    }
+
+    .maxim-btn.active {
+      border-color: var(--gold-bright);
+      background: rgba(212, 175, 55, 0.16);
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.16);
+    }
+
+    /* Live Sovereign Card Preview */
+    .card-preview {
+      position: relative;
+      padding: 26px 22px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 14%, #0b4735 0%, #05261c 58%, #02120d 100%);
+      border: 2px solid var(--gold);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5), inset 0 0 0 6px rgba(212, 175, 55, 0.12);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card-preview-inner-border {
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      border-radius: 12px;
+      padding: 20px 16px;
+    }
+
+    .card-preview-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--emerald-radar);
+      margin-bottom: 8px;
+    }
+
+    .card-preview-title {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
+    }
+
+    .card-preview-quote {
+      font-family: var(--font-serif);
+      font-size: 1.26rem;
+      line-height: 1.85;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .card-preview-divider {
+      width: 68px;
+      height: 2px;
+      margin: 0 auto 14px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .card-preview-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #e7efe9;
+      margin-bottom: 6px;
+    }
+
+    .card-preview-tag {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    /* Footer */
+    .site-footer {
+      position: relative;
+      z-index: 6;
+      margin-top: auto;
+      padding: 14px 16px 18px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      background: rgba(2, 14, 10, 0.65);
+      backdrop-filter: blur(8px);
+    }
+
+    .site-footer strong {
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    @media (max-width: 780px) {
+      .maker-grid {
+        grid-template-columns: 1fr;
+      }
+      .top-hud {
+        padding: 8px 10px 4px;
+      }
+      .audio-shell {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .app-main {
+        padding: 6px 10px 16px;
+      }
+      .glass-card {
+        padding: 16px 15px;
+      }
+      .sovereign-svg {
+        aspect-ratio: 1000 / 500;
+      }
+      .sky-telemetry-dock {
+        padding: 8px 10px;
+      }
+      .toast-msg {
+        font-size: 0.79rem;
+      }
+      .brand-pill {
+        font-size: 0.72rem;
+        padding: 6px 10px;
+      }
+      .audio-btn, .sources-btn {
+        font-size: 0.73rem;
+        padding: 6px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="skyCanvas"></canvas>
+  <div class="radar-grid"></div>
+
+  <!-- Background Music Element (Place optional Saudi national music file path inside src="..." below) -->
+  <audio id="bgMusic" loop preload="auto">
+    <!-- ضع هنا مسار ملف الموسيقى الوطنية السعودية لاحقاً، مثال: src="national-theme.mp3" -->
+  </audio>
+
+  <!-- Persistent Top HUD -->
+  <header class="top-hud">
+    <div class="brand-pill">
+      <span class="status-dot"></span>
+      <span>حماة الثغور</span>
+    </div>
+
+    <div class="audio-shell">
+      <button id="openSourcesBtn" class="sources-btn" type="button" title="عرض الأسانيد النظامية والدولية الرسمية">
+        <span>⚖</span>
+        <span>المصادر الرسمية</span>
+      </button>
+      <button id="audioToggleBtn" class="audio-btn" type="button" aria-label="تفعيل أو كتم الصوت">
+        <span id="audioIcon">🔊</span>
+        <span id="audioLabel">الصوت مفعّل</span>
+      </button>
+      <button id="audioSettingsBtn" class="audio-settings-btn" type="button" title="ضبط مستويات الصوت" aria-label="ضبط مستويات الصوت">
+        ⚙
+      </button>
+      <div id="audioPopover" class="audio-popover">
+        <div class="vol-row">
+          <div class="vol-row-head"><span>المستوى العام</span><span id="masterVal">85%</span></div>
+          <input id="masterVol" type="range" min="0" max="100" value="85" />
+        </div>
+        <div class="vol-row">
+          <div class="vol-row-head"><span>الموسيقى / الخلفية</span><span id="musicVal">25%</span></div>
+          <input id="musicVol" type="range" min="0" max="100" value="25" />
+        </div>
+        <div class="vol-row">
+          <div class="vol-row-head"><span>مؤثرات الاعتراض</span><span id="sfxVal">80%</span></div>
+          <input id="sfxVol" type="range" min="0" max="100" value="80" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- Persistent Live Sky & Sovereign Map Arena -->
+    <section class="sovereign-arena" aria-label="السماء وخريطة نطاق السيادة">
+      <!-- Non-Overlapping Defense Telemetry Dock (Active in Stage 3) -->
+      <div class="sky-telemetry-dock" aria-live="polite">
+        <div id="skyToast" class="sky-toast">
+          <span id="toastBadge" class="toast-badge">الرصد السيادي</span>
+          <span id="toastMsg" class="toast-msg">منظومة الرصد والحماية الجوية في حالة تأهّب لصون المجال الجوي فوقك...</span>
+        </div>
+      </div>
+
+      <svg id="sovereignSvg" class="sovereign-svg" viewBox="0 0 1000 430" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#02130e" />
+            <stop offset="65%" stop-color="#062b20" />
+            <stop offset="100%" stop-color="#08382a" />
+          </linearGradient>
+          <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#042b29" />
+            <stop offset="50%" stop-color="#07443e" />
+            <stop offset="100%" stop-color="#042925" />
+          </linearGradient>
+          <linearGradient id="domeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f5da7d" stop-opacity="0.32" />
+            <stop offset="60%" stop-color="#d4af37" stop-opacity="0.12" />
+            <stop offset="100%" stop-color="#22c55e" stop-opacity="0.02" />
+          </linearGradient>
+          <radialGradient id="boomGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+            <stop offset="35%" stop-color="#f5da7d" stop-opacity="0.9" />
+            <stop offset="70%" stop-color="#f97316" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#f97316" stop-opacity="0" />
+          </radialGradient>
+          <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Night Sky Backdrop -->
+        <rect x="0" y="0" width="1000" height="430" fill="url(#skyGrad)" />
+
+        <!-- Subtle Horizon Glow -->
+        <ellipse cx="500" cy="300" rx="440" ry="70" fill="#22c55e" opacity="0.07" />
+
+        <!-- Distant Horizon & Land Terrain -->
+        <path d="M0,295 Q240,262 500,278 T1000,292 L1000,340 L0,340 Z" fill="#05271d" />
+        <path d="M0,315 Q320,292 660,310 T1000,305 L1000,350 L0,350 Z" fill="#073427" />
+
+        <!-- Sea Lane Strip (Lower Left / Front Corridor) -->
+        <path d="M0,345 Q260,334 540,348 T1000,342 L1000,430 L0,430 Z" fill="url(#seaGrad)" opacity="0.92" />
+        <path d="M40,372 Q170,366 300,374" stroke="#22c55e" stroke-opacity="0.35" stroke-width="1.5" fill="none" stroke-dasharray="10 8" />
+        <path d="M90,398 Q240,392 370,400" stroke="#d4af37" stroke-opacity="0.32" stroke-width="1.5" fill="none" stroke-dasharray="8 8" />
+
+        <!-- Cyber Grid Sector (Lower Right Dimension) -->
+        <g id="cyberGridArt" opacity="0.58">
+          <path d="M670,340 L970,340 L990,418 L630,418 Z" fill="rgba(4, 24, 18, 0.7)" stroke="#22c55e" stroke-opacity="0.35" stroke-width="1.2" />
+          <line x1="700" y1="360" x2="965" y2="360" stroke="#22c55e" stroke-opacity="0.28" />
+          <line x1="680" y1="382" x2="975" y2="382" stroke="#22c55e" stroke-opacity="0.28" />
+          <line x1="655" y1="404" x2="985" y2="404" stroke="#22c55e" stroke-opacity="0.28" />
+          <line x1="740" y1="340" x2="710" y2="418" stroke="#22c55e" stroke-opacity="0.25" />
+          <line x1="820" y1="340" x2="820" y2="418" stroke="#22c55e" stroke-opacity="0.25" />
+          <line x1="900" y1="340" x2="930" y2="418" stroke="#22c55e" stroke-opacity="0.25" />
+          <circle cx="820" cy="378" r="14" fill="none" stroke="#d4af37" stroke-width="1.5" stroke-dasharray="4 3" />
+          <circle cx="820" cy="378" r="5" fill="#22c55e" />
+        </g>
+
+        <!-- Central Sovereign City Skyline & Landmarks -->
+        <g id="citySkyline">
+          <!-- Left Port & Maritime Crane -->
+          <rect x="75" y="314" width="46" height="22" rx="2" fill="#0a3b2c" stroke="#22c55e" stroke-opacity="0.4" />
+          <line x1="92" y1="314" x2="92" y2="288" stroke="#d4af37" stroke-width="2" />
+          <line x1="92" y1="290" x2="132" y2="284" stroke="#d4af37" stroke-width="2" />
+          <!-- Cargo Ship Silhouette -->
+          <path d="M136,368 L224,368 L214,380 L146,380 Z" fill="#0d4a38" stroke="#d4af37" stroke-opacity="0.7" />
+          <rect x="155" y="357" width="18" height="10" fill="#d4af37" opacity="0.75" />
+          <rect x="177" y="357" width="20" height="10" fill="#22c55e" opacity="0.65" />
+
+          <!-- Modern Saudi Skyline Silhouettes (Center Land Horizon) -->
+          <!-- Tower A -->
+          <rect x="348" y="256" width="24" height="72" fill="#09382a" stroke="#22c55e" stroke-opacity="0.4" />
+          <!-- Signature Triangular Spire Landmark -->
+          <polygon points="402,328 416,204 430,328" fill="#0b4634" stroke="#d4af37" stroke-opacity="0.55" />
+          <circle cx="416" cy="212" r="4" fill="#f5da7d" />
+          <!-- Twin/Arch Tower Landmark -->
+          <path d="M462,328 L462,196 L474,196 Q482,218 490,196 L502,196 L502,328 Z" fill="#0b4936" stroke="#d4af37" stroke-opacity="0.65" />
+          <!-- Financial District Crystalline Cluster -->
+          <polygon points="528,328 536,222 554,230 554,328" fill="#0a4030" stroke="#22c55e" stroke-opacity="0.45" />
+          <polygon points="558,328 564,242 582,250 582,328" fill="#09382a" stroke="#22c55e" stroke-opacity="0.4" />
+          <!-- Mosque Minaret & Illuminated City Homes -->
+          <path d="M604,328 L604,296 Q618,280 632,296 L632,328 Z" fill="#0b4634" stroke="#d4af37" stroke-opacity="0.5" />
+          <rect x="636" y="266" width="8" height="62" fill="#0b4634" stroke="#d4af37" stroke-opacity="0.5" />
+          <circle cx="640" cy="262" r="3.5" fill="#f5da7d" />
+
+          <!-- Warm City Window Lights -->
+          <g fill="#f5da7d" opacity="0.82">
+            <rect x="354" y="268" width="4" height="5" />
+            <rect x="362" y="268" width="4" height="5" />
+            <rect x="354" y="282" width="4" height="5" />
+            <rect x="470" y="232" width="5" height="6" />
+            <rect x="488" y="232" width="5" height="6" />
+            <rect x="470" y="250" width="5" height="6" />
+            <rect x="488" y="250" width="5" height="6" />
+            <rect x="540" y="246" width="4" height="6" />
+            <rect x="540" y="262" width="4" height="6" />
+            <rect x="566" y="264" width="4" height="5" />
+            <rect x="612" y="308" width="5" height="6" />
+          </g>
+
+          <!-- Ground Sovereignty Shield Station -->
+          <g id="skyShieldStation" transform="translate(278, 304)">
+            <rect x="0" y="14" width="38" height="10" rx="3" fill="#0f533e" stroke="#d4af37" stroke-width="1.2" />
+            <polygon points="8,14 26,0 32,5 15,14" fill="#186e52" stroke="#f5da7d" stroke-width="1" />
+            <circle cx="6" cy="24" r="3" fill="#d4af37" />
+            <circle cx="32" cy="24" r="3" fill="#d4af37" />
+          </g>
+        </g>
+
+        <!-- Progressive 4 Sovereign Shields (Light up during Stage 3 & Stage 4) -->
+        <g id="shieldAir" class="shield-layer">
+          <path d="M180,175 Q500,55 820,175" fill="none" stroke="#22c55e" stroke-width="2.2" stroke-dasharray="6 5" />
+          <text x="500" y="72" text-anchor="middle" fill="#86efac" font-size="13" font-weight="700">درع السيادة الجوية</text>
+        </g>
+        <g id="shieldSea" class="shield-layer">
+          <path d="M25,355 Q195,326 375,365" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="5 4" />
+          <text x="200" y="414" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">درع الممر البحري والمياه الإقليمية</text>
+        </g>
+        <g id="shieldLand" class="shield-layer">
+          <path d="M320,334 L665,334" stroke="#d4af37" stroke-width="3" stroke-linecap="round" />
+          <text x="492" y="358" text-anchor="middle" fill="#f5da7d" font-size="13" font-weight="700">درع الإقليم البري والنظام العام</text>
+        </g>
+        <g id="shieldCyber" class="shield-layer">
+          <rect x="642" y="335" width="335" height="86" rx="12" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="7 5" />
+          <text x="820" y="414" text-anchor="middle" fill="#86efac" font-size="13" font-weight="700">درع السيادة السيبرانية</text>
+        </g>
+
+        <!-- Full Golden Sovereign Dome (Stage 4 & 5) -->
+        <g id="goldenDome" class="golden-dome-group">
+          <path d="M55,355 C55,68 945,68 945,355 Z" fill="url(#domeGrad)" stroke="#f5da7d" stroke-width="2.5" filter="url(#softGlow)" />
+          <path d="M125,355 C125,112 875,112 875,355" fill="none" stroke="#22c55e" stroke-opacity="0.55" stroke-width="1.4" stroke-dasharray="10 7" />
+        </g>
+
+        <!-- Golden Connection Beam Layer (Stage 1) -->
+        <g id="beamLayer"></g>
+
+        <!-- Four Interactive Right Nodes (Stage 1 & Persistent Landmarks) -->
+        <!-- 1: Air -->
+        <g class="map-node" data-right="air" tabindex="0" role="button" aria-label="حرية الطيران والتنقل">
+          <circle class="map-node-ring" cx="270" cy="118" r="22" fill="none" stroke="#d4af37" stroke-width="1.5" />
+          <circle cx="270" cy="118" r="17" fill="rgba(5, 34, 25, 0.88)" stroke="#f5da7d" stroke-width="2" />
+          <!-- Civilian Plane Glyph -->
+          <path d="M261,118 L278,118 M268,111 L273,118 L268,125 M262,115 L264,118 L262,121" stroke="#f5da7d" stroke-width="1.9" stroke-linecap="round" fill="none" />
+          <rect x="200" y="141" width="140" height="24" rx="12" fill="rgba(4,24,18,0.85)" stroke="#d4af37" stroke-opacity="0.45" />
+          <text x="270" y="157" text-anchor="middle" fill="#f7fbf8" font-size="12" font-weight="600">حرية الطيران والتنقل</text>
+        </g>
+
+        <!-- 2: Sea -->
+        <g class="map-node" data-right="sea" tabindex="0" role="button" aria-label="أمن التجارة والملاحة">
+          <circle class="map-node-ring" cx="185" cy="316" r="22" fill="none" stroke="#d4af37" stroke-width="1.5" />
+          <circle cx="185" cy="316" r="17" fill="rgba(5, 34, 25, 0.88)" stroke="#f5da7d" stroke-width="2" />
+          <path d="M176,317 L194,317 L190,323 L180,323 Z M185,309 L185,317" stroke="#f5da7d" stroke-width="1.8" stroke-linecap="round" fill="none" />
+          <rect x="115" y="266" width="140" height="24" rx="12" fill="rgba(4,24,18,0.85)" stroke="#d4af37" stroke-opacity="0.45" />
+          <text x="185" y="282" text-anchor="middle" fill="#f7fbf8" font-size="12" font-weight="600">أمن التجارة والملاحة</text>
+        </g>
+
+        <!-- 3: Land -->
+        <g class="map-node" data-right="land" tabindex="0" role="button" aria-label="السكينة العامة وأمن المدن">
+          <circle class="map-node-ring" cx="500" cy="248" r="22" fill="none" stroke="#d4af37" stroke-width="1.5" />
+          <circle cx="500" cy="248" r="17" fill="rgba(5, 34, 25, 0.88)" stroke="#f5da7d" stroke-width="2" />
+          <path d="M492,253 L492,246 L500,240 L508,246 L508,253 Z" stroke="#f5da7d" stroke-width="1.8" fill="none" stroke-linejoin="round" />
+          <rect x="422" y="272" width="156" height="24" rx="12" fill="rgba(4,24,18,0.85)" stroke="#d4af37" stroke-opacity="0.45" />
+          <text x="500" y="288" text-anchor="middle" fill="#f7fbf8" font-size="12" font-weight="600">السكينة العامة وأمن المدن</text>
+        </g>
+
+        <!-- 4: Cyber -->
+        <g class="map-node" data-right="cyber" tabindex="0" role="button" aria-label="أمن الخدمات والبيانات">
+          <circle class="map-node-ring" cx="818" cy="306" r="22" fill="none" stroke="#d4af37" stroke-width="1.5" />
+          <circle cx="818" cy="306" r="17" fill="rgba(5, 34, 25, 0.88)" stroke="#f5da7d" stroke-width="2" />
+          <path d="M812,306 L818,300 L824,306 L818,312 Z M818,297 L818,315 M809,306 L827,306" stroke="#22c55e" stroke-width="1.7" fill="none" />
+          <rect x="748" y="256" width="140" height="24" rx="12" fill="rgba(4,24,18,0.85)" stroke="#d4af37" stroke-opacity="0.45" />
+          <text x="818" y="272" text-anchor="middle" fill="#f7fbf8" font-size="12" font-weight="600">أمن الخدمات والبيانات</text>
+        </g>
+
+        <!-- Dynamic Sky Interception FX Layer -->
+        <g id="skyFxLayer"></g>
+      </svg>
+
+      <!-- Stage 1 Flash Definition Strip -->
+      <div id="mapFlashCard" class="map-flash-card">
+        <span id="mapFlashBadge" class="map-flash-badge">نطاق السيادة</span>
+        <div class="map-flash-text">
+          <div id="mapFlashText">اضغط على أي حقٍّ يومي داخل الخريطة لتكشف الثغر والمستند النظامي الذي يصونه الآن.</div>
+          <div id="mapFlashLegal" class="legal-cite-pill">المرجع العام: المادة (36) من النظام الأساسي للحكم — «توفر الدولة الأمن لجميع مواطنيها والمقيمين على إقليمها...»</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 1: Explore Sovereign Domain -->
+    <section id="stage1" class="stage-panel active">
+      <div class="glass-card">
+        <h1 class="hero-title">خريطة النفاذ — حيث يقفُ الثغر.. يبدأ سلطان القانون</h1>
+        <p class="hero-desc">
+          في القانون العام، يُعرف مبدأ (إقليمية القانون) بأن الأنظمة والحقوق لا تسري إلا داخل حدود سيادةٍ محروسة. اضغط على أي حقٍّ يومي يضيء بالتسلسل على الخريطة أعلاه لتكشف الثغر الذي يحميه الآن.
+        </p>
+
+        <div style="text-align:center;">
+          <div class="map-guide-hint">✨ اضغط مباشرةً على أحد الحقوق الوامضة في الخريطة لاستعراض سنده النظامي</div>
+        </div>
+
+        <div class="cta-center">
+          <button id="toStage2Btn" class="btn-primary btn-pulse" type="button">
+            اختبر صمود نطاق السيادة (ابدأ مهمة الحماية)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: Alarm Transition -->
+    <section id="stage2" class="stage-panel">
+      <div class="glass-card alarm-card" style="text-align: center;">
+        <div class="alarm-badge">⚠ إنذار اختراق النطاق الإقليمي</div>
+        <p class="hero-desc" style="margin-bottom: 20px; color: #ffe4e6;">
+          النصوص القانونية وحدها لا تصدّ التهديدات.. حماية السيادة هي الشرط الأول لبقاء الحقوق.
+          <br />
+          أربع محاولات لاختراق النطاق الإقليمي؛ اربط كل تهديد بالأساس القانوني والدرع السيادي الصحيح لتفعيل المظلة الكاملة.
+        </p>
+        <div class="cta-center">
+          <button id="toStage3Btn" class="btn-primary" type="button">
+            تفعيل غرفة السيادة
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: 4 Sovereign Pillars Challenge -->
+    <section id="stage3" class="stage-panel">
+      <div class="glass-card challenge-card">
+        <div class="progress-wrap">
+          <span id="progressLabel" class="progress-label">الركن 1 من 4</span>
+          <div class="progress-steps">
+            <div class="progress-step current" data-step="0"></div>
+            <div class="progress-step" data-step="1"></div>
+            <div class="progress-step" data-step="2"></div>
+            <div class="progress-step" data-step="3"></div>
+          </div>
+        </div>
+
+        <div id="challengeDomainTag" class="domain-tag">الثغر الجوي</div>
+        <div id="challengeSituation" class="field-situation"></div>
+        <h2 id="challengeQuestion" class="challenge-question"></h2>
+        <div id="optionsList" class="options-list"></div>
+        <div id="challengeFeedback" class="feedback-box"></div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: National Sovereign Reveal -->
+    <section id="stage4" class="stage-panel">
+      <div class="glass-card reveal-card">
+        <p class="stagger-line" data-delay="120">في القانون العام.. يظلُّ النصُّ حبراً على ورق ما لم تحمِه سيادةٌ لا تُخترق.</p>
+        <p class="stagger-line" data-delay="750">وحيثُ يقفُ الجنديُّ على الثغرِ في البرّ والبحرِ والجوّ والفضاء الرقمي..</p>
+        <p class="stagger-line" data-delay="1400">يبدأ سلطانُ القانون، وتستقيمُ حياةُ الإنسان.</p>
+        <p class="stagger-line hashtag" data-delay="2100">شكراً #حماة_الثغور</p>
+
+        <div id="stage4CtaWrap" class="cta-center" style="margin-top: 20px; opacity: 0; transition: opacity 0.8s ease;">
+          <button id="toStage5Btn" class="btn-primary btn-pulse" type="button">
+            أصدِر بطاقة (القاعدة الذهبية) باسمك
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 5: Golden Rule Card Maker -->
+    <section id="stage5" class="stage-panel">
+      <div class="glass-card">
+        <h2 class="hero-title" style="font-size: 1.55rem; margin-bottom: 16px;">صانع بطاقة «القاعدة الذهبية»</h2>
+        <div class="maker-grid">
+          <div>
+            <div class="form-group">
+              <label class="form-label" for="userNameInput">اسمك الكريم (اختياري)</label>
+              <input id="userNameInput" class="text-input" type="text" maxlength="42" placeholder="مثال: أ. هادي أو المستشار..." />
+            </div>
+
+            <div class="form-group">
+              <span class="form-label">اختر القاعدة القانونية الوطنية:</span>
+              <div id="maximChoices" class="maxim-choices"></div>
+            </div>
+
+            <div class="cta-center" style="justify-content: flex-start;">
+              <button id="downloadPngBtn" class="btn-primary" type="button">
+                تحميل البطاقة كصورة PNG
+              </button>
+              <button id="restartBtn" class="btn-secondary" type="button">
+                إعادة التجربة
+              </button>
+            </div>
+          </div>
+
+          <div class="card-preview" aria-label="معاينة بطاقة القاعدة الذهبية">
+            <div class="card-preview-inner-border">
+              <div class="card-preview-kicker">حماة الثغور</div>
+              <div id="previewMaximTitle" class="card-preview-title"></div>
+              <p id="previewMaximBody" class="card-preview-quote"></p>
+              <div class="card-preview-divider"></div>
+              <div id="previewUserName" class="card-preview-name"></div>
+              <div class="card-preview-tag">#حماة_الثغور</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    جميع الحقوق محفوظة &copy; <strong>Hadi Alqahtani</strong> &bull; #حماة_الثغور &bull; <button id="footerSourcesBtn" class="sources-btn" type="button" style="padding:2px 10px; font-size:0.74rem; vertical-align:middle;">الأسانيد النظامية والدولية الرسمية</button>
+  </footer>
+
+  <!-- Official Legal Sources Modal -->
+  <div id="legalModalBackdrop" class="legal-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="legal-modal">
+      <div class="legal-modal-head">
+        <h3 id="legalModalTitle" class="legal-modal-title">الأسانيد النظامية والدولية الرسمية المعتمدة</h3>
+        <button id="legalModalClose" class="legal-modal-close" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="legal-source-item">
+        <h4>1. النظام الأساسي للحكم (الأمر الملكي رقم أ/90 وتاريخ 27/8/1412هـ)</h4>
+        <p><strong>المادة (34):</strong> «الدفاع عن العقيدة الإسلامية، والمجتمع، والوطن واجب على كل مواطن، ويبين النظام أحكام الخدمة العسكرية.»<br />
+        <strong>المادة (36):</strong> «توفر الدولة الأمن لجميع مواطنيها والمقيمين على إقليمها، ولا يجوز تقييد تصرفات أحد، أو توقيفه، أو حبسه، إلا بموجب أحكام النظام.»</p>
+      </div>
+      <div class="legal-source-item">
+        <h4>2. السيادة الجوية: نظام الطيران المدني السعودي + اتفاقية شيكاغو (1944)</h4>
+        <p><strong>المادة (2) من نظام الطيران المدني السعودي:</strong> «للمملكة السيادة الكاملة والمطلقة على المجال الجوي داخل إقليمها.»<br />
+        <strong>المادة (1) من اتفاقية شيكاغو للطيران المدني الدولي:</strong> «تعترف الدول المتعاقدة بأن لكل دولة السيادة الكاملة والحصرية على الفضاء الجوي الذي يعلو إقليمها.»</p>
+      </div>
+      <div class="legal-source-item">
+        <h4>3. السيادة البحرية: نظام المناطق البحرية للمملكة + اتفاقية الأمم المتحدة لقانون البحار (1982)</h4>
+        <p><strong>المادة (4) من نظام المناطق البحرية للمملكة العربية السعودية:</strong> «تمتد سيادة المملكة خارج إقليمها البري ومياهها الداخلية إلى بحرها الإقليمي، وكذلك الحيز الجوي الذي يعلو البحر الإقليمي، وقاع هذا البحر وباطن أرضه...» (ويمتد البحر الإقليمي بمسافة 12 ميلاً بحرياً وفق المادة 5).<br />
+        <strong>المادة (2) من اتفاقية الأمم المتحدة لقانون البحار (UNCLOS):</strong> تقرر امتداد سيادة الدولة الساحلية إلى بحرها الإقليمي والحيز الجوي فوقه وقاعه وباطن أرضه.</p>
+      </div>
+      <div class="legal-source-item">
+        <h4>4. أمن الحدود والدفاع الشرعي: نظام أمن الحدود (م/26 لعام 1394هـ) + ميثاق الأمم المتحدة</h4>
+        <p><strong>المادتان (1 و2) من نظام أمن الحدود السعودي:</strong> إحكام الرقابة على حدود المملكة البرية ومياهها الإقليمية، واختصاص حرس الحدود بحراستها ومنع الدخول أو الخروج غير المشروع.<br />
+        <strong>المادة (51) من ميثاق الأمم المتحدة:</strong> تقرر الحق الطبيعي للدول، فرادى أو جماعات، في الدفاع عن أنفسهم إذا اعتدت قوة مسلحة على أحد أعضاء الأمم المتحدة.</p>
+      </div>
+      <div class="legal-source-item">
+        <h4>5. السيادة السيبرانية: تنظيم الهيئة الوطنية للأمن السيبراني + نظام مكافحة جرائم المعلوماتية</h4>
+        <p><strong>المادة (3) من تنظيم الهيئة الوطنية للأمن السيبراني:</strong> الهيئة هي الجهة المختصة والمرجع الوطني للأمن السيبراني، وتهدف إلى تعزيزه «حمايةً للمصالح الحيوية للدولة وأمنها الوطني والبنى التحتية الحساسة والقطاعات ذات الأولوية والخدمات والأنشطة الحكومية».<br />
+        <strong>المادة (2) من نظام مكافحة جرائم المعلوماتية:</strong> يهدف إلى المساعدة على تحقيق الأمن المعلوماتي وحفظ الحقوق المترتبة على الاستخدام المشروع للشبكات وحماية المصلحة العامة والاقتصاد الوطني.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // DATA DEFINITIONS (Exact Legal & Campaign Copy)
+      // ============================================================
+      const RIGHT_NODES = {
+        air: {
+          title: 'حرية الطيران والتنقل',
+          guard: 'الثغر الجوي',
+          desc: 'طائرات مدنية تعبر بأمان تحت مظلة سيادة جوية لا تغفل.',
+          legal: 'السند الرسمي: م (2) من نظام الطيران المدني السعودي وم (1) من اتفاقية شيكاغو (1944) — «السيادة الكاملة والحصرية/المطلقة على الفضاء الجوي».',
+          x1: 270, y1: 118, x2: 500, y2: 72
+        },
+        sea: {
+          title: 'أمن التجارة والملاحة',
+          guard: 'الثغر البحري',
+          desc: 'موانئ وممرات بحرية مفتوحة للعالم بحماية بحرية راسخة.',
+          legal: 'السند الرسمي: م (4 و5) من نظام المناطق البحرية السعودي وم (2) من اتفاقية قانون البحار (1982) — «تمتد سيادة المملكة إلى بحرها الإقليمي (12 ميلاً بحرياً)».',
+          x1: 185, y1: 316, x2: 180, y2: 374
+        },
+        land: {
+          title: 'السكينة العامة وأمن المدن',
+          guard: 'الثغر البري',
+          desc: 'استقرار الحياة والمدارس والمنازل ثمرةُ رباطٍ على الحدود.',
+          legal: 'السند الرسمي: م (34 و36) من النظام الأساسي للحكم وم (1 و2) من نظام أمن الحدود (م/26 لعام 1394هـ) — «توفر الدولة الأمن لجميع مواطنيها والمقيمين على إقليمها».',
+          x1: 500, y1: 248, x2: 492, y2: 334
+        },
+        cyber: {
+          title: 'أمن الخدمات والبيانات',
+          guard: 'الثغر السيبراني',
+          desc: 'حماية البنية الرقمية والمؤسسات من الاختراق العابر للحدود.',
+          legal: 'السند الرسمي: م (3) من تنظيم الهيئة الوطنية للأمن السيبراني وم (2) من نظام مكافحة جرائم المعلوماتية — «حماية المصالح الحيوية والبنى التحتية الحساسة».',
+          x1: 818, y1: 306, x2: 820, y2: 378
+        }
+      };
+
+      const SKY_SHIELD_TOASTS = [
+        'حكمٌ فوريّ واجب النفاذ — تمّ تحييد الاختراق العابر وحفظ السيادة الجوية!',
+        'رُفض الاختراق شكلاً وموضوعاً.. كل اعتداءٍ على مجالنا الجوي باطلٌ بقوة السيادة!',
+        'تصدٍّ مشروع! حماة الثغور يصونون نطاق السيادة لتستمر الحقوق بأمان.',
+        'أنت تتابع مهامك.. ومنظومة الحماية الجوية تُنهي التهديد الآن فوق أفقك.',
+        'تمّ تحييد الهدف المخترق — سيادةُ الأجواء مصونةٌ بحق الدفاع الشرعي.'
+      ];
+
+      const SWIFT_RESPONSE_TOASTS = [
+        'استجابةٌ خاطفة! درعُ السماء أغلق ملف الاختراق الجوي نهائياً بلا استئناف!',
+        'في لمح البصر! وحدة الحماية الجوية أنهت الاختراق العابر.. وأفقُ الوطن مرفوعٌ بالسيادة.',
+        'خاطفةٌ كالبرق! منظومتُنا السيادية حوّلت التهديد الجوي العابر إلى أثرٍ بعد عين.',
+        'تقدّمَ الدرعُ فَسَكَنَ الخطر! زال التهديد.. وبقيت سماؤك آمنة.'
+      ];
+
+      const CHALLENGES = [
+        {
+          id: 'air',
+          shieldId: 'shieldAir',
+          domain: 'التحدي 1 — الثغر الجوي',
+          situation: 'رصد محاولة اختراق غير مشروع للأجواء الوطنية قرب مسارات الطيران المدني.',
+          question: 'ما المبدأ القانوني العام والدرع المختص لصون هذا النطاق وفق النظام والاتفاقيات الدولية؟',
+          options: [
+            { text: 'مبدأ حرية الملاحة في أعالي البحار', correct: false },
+            { text: 'السيادة الكاملة والحصرية/المطلقة للدولة على إقليمها الجوي (م 2 نظام الطيران المدني وم 1 اتفاقية شيكاغو 1944) + منظومة الرصد والحماية الجوية', correct: true },
+            { text: 'قواعد المنازعات التجارية الخاصة', correct: false }
+          ],
+          hint: 'تلميح قانوني: تنص المادة (2) من نظام الطيران المدني السعودي والمادة (1) من اتفاقية شيكاغو (1944) على السيادة الكاملة والمطلقة/الحصرية للدولة على مجالها الجوي.',
+          success: 'أحسنت! وفق المادة (2) من نظام الطيران المدني السعودي والمادة (1) من اتفاقية شيكاغو 1944، السيادة الجوية كاملة وغير قابلة للانتقاص، وبها تبقى الأجواء المدنية آمنة.'
+        },
+        {
+          id: 'sea',
+          shieldId: 'shieldSea',
+          domain: 'التحدي 2 — الثغر البحري',
+          situation: 'تهديدٌ يستهدف سلامة الممرات الملاحية الحيوية والموانئ ضمن المياه الإقليمية.',
+          question: 'أي نطاق سيادي يُفعَّل لحماية حرية التجارة وأمن السواحل استناداً إلى الأنظمة البحرية؟',
+          options: [
+            { text: 'امتداد سيادة الدولة إلى بحرها الإقليمي وفضائه وقاعه (م 4 نظام المناطق البحرية السعودي وم 2 اتفاقية الأمم المتحدة لقانون البحار 1982) + حراسة السواحل والمياه الإقليمية', correct: true },
+            { text: 'قواعد الأحوال المدنية والشخصية', correct: false },
+            { text: 'مبدأ التقادم في المطالبات المالية', correct: false }
+          ],
+          hint: 'تلميح قانوني: تنص المادة (4) من نظام المناطق البحرية السعودي والمادة (2) من اتفاقية قانون البحار (1982) على امتداد سيادة الدولة إلى بحرها الإقليمي (12 ميلاً بحرياً).',
+          success: 'دقة قانونية عالية! استناداً للمادة (4) من نظام المناطق البحرية والمادة (2) من اتفاقية قانون البحار، أمن المياه الإقليمية هو الضمان لتدفق التجارة وحماية السواحل.'
+        },
+        {
+          id: 'land',
+          shieldId: 'shieldLand',
+          domain: 'التحدي 3 — الثغر البري والنظام العام',
+          situation: 'محاولة اعتداء وتسلل عبر الحدود البرية لزعزعة السكينة العامة واستقرار المدن.',
+          question: 'ما الأساس الدستوري والدولي الأعلى الذي يُجيز الرد الحازم لصون الأرواح والمنشآت؟',
+          options: [
+            { text: 'لوائح تنظيم عقود العمل', correct: false },
+            { text: 'مبدأ نسبية أثر العقد', correct: false },
+            { text: 'حق الدفاع الشرعي (م 51 ميثاق الأمم المتحدة) وتوفير الأمن وحراسة الحدود (م 34 و36 النظام الأساسي للحكم ونظام أمن الحدود) + حرس الحدود وأمن الإقليم', correct: true }
+          ],
+          hint: 'تلميح قانوني: تستند حماية الحدود والمدن إلى المادتين (34 و36) من النظام الأساسي للحكم، ونظام أمن الحدود (م/26)، والحق الطبيعي للدفاع عن النفس في المادة (51) من ميثاق الأمم المتحدة.',
+          success: 'ممتاز! وفق المادتين (34 و36) من النظام الأساسي للحكم والمادة (51) من ميثاق الأمم المتحدة، حفظ النظام العام ووحدة الإقليم هو الركيزة التي تصون كل حق داخل الوطن.'
+        },
+        {
+          id: 'cyber',
+          shieldId: 'shieldCyber',
+          domain: 'التحدي 4 — الثغر السيبراني',
+          situation: 'هجوم رقمي منسّق يستهدف البنية التحتية الرقمية والخدمات العامة.',
+          question: 'كيف يصون النظام السعودي الحديث هذا البُعد السيادي من المصالح الحيوية؟',
+          options: [
+            { text: 'اتفاقيات الملاحة النهرية', correct: false },
+            { text: 'حماية الفضاء السيبراني والمصالح الحيوية والبنى التحتية الحساسة (م 3 تنظيم الهيئة الوطنية للأمن السيبراني وم 2 نظام مكافحة جرائم المعلوماتية) + درع الأمن السيبراني', correct: true },
+            { text: 'قواعد الملكية الأدبية فقط', correct: false }
+          ],
+          hint: 'تلميح قانوني: تنص المادة (3) من تنظيم الهيئة الوطنية للأمن السيبراني على حماية المصالح الحيوية للدولة والبنى التحتية الحساسة والخدمات الحكومية، ويعززه نظام مكافحة جرائم المعلوماتية (م 2).',
+          success: 'اكتملت مظلة السيادة! وفق تنظيم الهيئة الوطنية للأمن السيبراني (م 3) ونظام مكافحة جرائم المعلوماتية (م 2)، تمتد الحماية من الأرض والبحر والسماء إلى الفضاء الرقمي.'
+        }
+      ];
+
+      const GOLDEN_RULES = [
+        {
+          id: 0,
+          title: 'القاعدةُ الأُولى في فقهِ الأوطان:',
+          quote: '«لا سُلطانَ لقانونٍ، ولا بقاءَ لحقٍّ، إلا تحتَ ظِلِّ سيادةٍ مصونةٍ وثغرٍ محروس.»'
+        },
+        {
+          id: 1,
+          title: 'مبدأ السيادة والأمان:',
+          quote: '«القانونُ يكتبُ الحقوق، وحماةُ الثغور هم القوةُ الشريفةُ التي تجعلُ لها هيبةً واستقراراً.»'
+        },
+        {
+          id: 2,
+          title: 'فلسفة النطاق الآمن:',
+          quote: '«حدودُ الوطنِ ليست خطوطاً على خريطة؛ بل هي السورُ الذي يبدأُ عنده أمانُ الإنسان وكرامتُه.»'
+        }
+      ];
+
+      // ============================================================
+      // STATE
+      // ============================================================
+      let currentStage = 1;
+      let currentChallengeIdx = 0;
+      let challengeLocked = false;
+      let selectedRuleIdx = 0;
+      let shieldIntervalTimer = null;
+      let swiftTimer = null;
+      let toastHideTimer = null;
+      let activeRafs = new Set();
+
+      // ============================================================
+      // WEB AUDIO ENGINE & <audio id="bgMusic"> HYBRID CONTROLLER
+      // ============================================================
+      const audioState = {
+        ctx: null,
+        masterGain: null,
+        musicGain: null,
+        sfxGain: null,
+        droneStarted: false,
+        droneNodes: [],
+        muted: false,
+        masterVol: 0.85,
+        musicVol: 0.25,
+        sfxVol: 0.80,
+        noiseBuffer: null
+      };
+
+      const bgMusicEl = document.getElementById('bgMusic');
+      bgMusicEl.volume = 0.25;
+
+      function ensureAudioContext() {
+        if (!audioState.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          audioState.ctx = new AudioCtx();
+          audioState.masterGain = audioState.ctx.createGain();
+          audioState.musicGain = audioState.ctx.createGain();
+          audioState.sfxGain = audioState.ctx.createGain();
+
+          audioState.musicGain.connect(audioState.masterGain);
+          audioState.sfxGain.connect(audioState.masterGain);
+          audioState.masterGain.connect(audioState.ctx.destination);
+
+          // Pre-build long brown/pink textured noise buffer for realistic atmospheric shield chimes & sonic sweep
+          const sr = audioState.ctx.sampleRate;
+          const len = sr * 2.5;
+          const buf = audioState.ctx.createBuffer(1, len, sr);
+          const data = buf.getChannelData(0);
+          let lastOut = 0;
+          for (let i = 0; i < len; i++) {
+            const white = Math.random() * 2 - 1;
+            lastOut = (lastOut + 0.035 * white) / 1.035;
+            data[i] = Math.max(-1, Math.min(1, lastOut * 3.4));
+          }
+          audioState.noiseBuffer = buf;
+          applyAudioVolumes();
+        }
+        if (audioState.ctx.state === 'suspended') {
+          audioState.ctx.resume().catch(() => {});
+        }
+        return audioState.ctx;
+      }
+
+      function applyAudioVolumes() {
+        const effMaster = audioState.muted ? 0 : audioState.masterVol;
+        if (audioState.masterGain && audioState.ctx) {
+          audioState.masterGain.gain.setTargetAtTime(effMaster, audioState.ctx.currentTime, 0.05);
+          audioState.musicGain.gain.setTargetAtTime(audioState.musicVol, audioState.ctx.currentTime, 0.05);
+          audioState.sfxGain.gain.setTargetAtTime(audioState.sfxVol, audioState.ctx.currentTime, 0.05);
+        }
+        bgMusicEl.volume = audioState.muted ? 0 : Math.min(1, audioState.masterVol * audioState.musicVol);
+      }
+
+      function startBackgroundAudio() {
+        const hasExternalSrc = Boolean(bgMusicEl.getAttribute('src') || bgMusicEl.querySelector('source'));
+        if (hasExternalSrc) {
+          bgMusicEl.play().catch(() => startAmbientDroneFallback());
+          return;
+        }
+        startAmbientDroneFallback();
+      }
+
+      function startAmbientDroneFallback() {
+        const ctx = ensureAudioContext();
+        if (!ctx || audioState.droneStarted) return;
+        audioState.droneStarted = true;
+
+        // Warm low-register sovereign ambient pad (D2 - A2 - F#3 soft fifth drone)
+        const freqs = [73.42, 110.0, 146.83];
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const g = ctx.createGain();
+          osc.type = idx === 0 ? 'triangle' : 'sine';
+          osc.frequency.value = f;
+          filter.type = 'lowpass';
+          filter.frequency.value = 340;
+          g.gain.value = idx === 0 ? 0.14 : 0.08;
+          osc.connect(filter);
+          filter.connect(g);
+          g.connect(audioState.musicGain);
+          osc.start();
+          audioState.droneNodes.push({ osc, g });
+        });
+      }
+
+      function unlockAndStartAudio() {
+        ensureAudioContext();
+        if (!audioState.muted) {
+          startBackgroundAudio();
+        }
+      }
+
+      function playRadarPulse() {
+        if (audioState.muted) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1040, now);
+        osc.frequency.exponentialRampToValueAtTime(760, now + 0.12);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.12, now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.connect(g);
+        g.connect(audioState.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.2);
+      }
+
+      function playAlarmPulse() {
+        if (audioState.muted) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [0, 0.28].forEach((offset) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sawtooth';
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 650;
+          osc.frequency.setValueAtTime(290, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(170, now + offset + 0.22);
+          g.gain.setValueAtTime(0.001, now + offset);
+          g.gain.linearRampToValueAtTime(0.16, now + offset + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.24);
+          osc.connect(filter);
+          filter.connect(g);
+          g.connect(audioState.sfxGain);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.25);
+        });
+      }
+
+      function playInterceptorLaunch() {
+        if (audioState.muted) return;
+        const ctx = ensureAudioContext();
+        if (!ctx || !audioState.noiseBuffer) return;
+        const now = ctx.currentTime;
+        const src = ctx.createBufferSource();
+        src.buffer = audioState.noiseBuffer;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(380, now);
+        bp.frequency.exponentialRampToValueAtTime(1400, now + 0.45);
+        bp.Q.value = 1.6;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.22, now + 0.08);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+        src.connect(bp);
+        bp.connect(g);
+        g.connect(audioState.sfxGain);
+        src.start(now);
+        src.stop(now + 0.58);
+      }
+
+      function playInterceptionBoom() {
+        if (audioState.muted) return;
+        const ctx = ensureAudioContext();
+        if (!ctx || !audioState.noiseBuffer) return;
+        const now = ctx.currentTime;
+
+        // Deep sub-bass punch
+        const sub = ctx.createOscillator();
+        const subGain = ctx.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(118, now);
+        sub.frequency.exponentialRampToValueAtTime(28, now + 0.65);
+        subGain.gain.setValueAtTime(0.48, now);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+        sub.connect(subGain);
+        subGain.connect(audioState.sfxGain);
+        sub.start(now);
+        sub.stop(now + 0.75);
+
+        // Filtered heavy atmospheric explosion tail
+        const noise = ctx.createBufferSource();
+        noise.buffer = audioState.noiseBuffer;
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(920, now);
+        lp.frequency.exponentialRampToValueAtTime(135, now + 1.15);
+        const nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(0.01, now);
+        nGain.gain.linearRampToValueAtTime(0.55, now + 0.03);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 1.25);
+        noise.connect(lp);
+        lp.connect(nGain);
+        nGain.connect(audioState.sfxGain);
+        noise.start(now);
+        noise.stop(now + 1.3);
+      }
+
+      function playSwiftPassWhoosh() {
+        if (audioState.muted) return;
+        const ctx = ensureAudioContext();
+        if (!ctx || !audioState.noiseBuffer) return;
+        const now = ctx.currentTime;
+
+        const src = ctx.createBufferSource();
+        src.buffer = audioState.noiseBuffer;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.Q.value = 1.4;
+        // Doppler frequency sweep
+        bp.frequency.setValueAtTime(260, now);
+        bp.frequency.exponentialRampToValueAtTime(1750, now + 0.36);
+        bp.frequency.exponentialRampToValueAtTime(220, now + 1.05);
+
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.42, now + 0.35);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
+
+        src.connect(bp);
+        bp.connect(g);
+        g.connect(audioState.sfxGain);
+        src.start(now);
+        src.stop(now + 1.15);
+      }
+
+      function playSuccessChime() {
+        if (audioState.muted) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = [392.0, 493.88, 587.33, 783.99];
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+          const t = now + i * 0.085;
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.18, t + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+          osc.connect(g);
+          g.connect(audioState.sfxGain);
+          osc.start(t);
+          osc.stop(t + 0.48);
+        });
+      }
+
+      function playErrorTone() {
+        if (audioState.muted) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.linearRampToValueAtTime(185, now + 0.22);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(0.16, now + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        osc.connect(g);
+        g.connect(audioState.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.28);
+      }
+
+      function playMajesticResolveChord() {
+        if (audioState.muted) return;
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        // Rich D-major sovereign chord
+        const chord = [146.83, 220.0, 293.66, 369.99, 440.0, 587.33];
+        chord.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
+          osc.frequency.value = f;
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.11, now + 0.32);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 2.8);
+          osc.connect(g);
+          g.connect(audioState.sfxGain);
+          osc.start(now);
+          osc.stop(now + 2.9);
+        });
+      }
+
+      // ============================================================
+      // CANVAS NIGHT SKY STARS
+      // ============================================================
+      const skyCanvas = document.getElementById('skyCanvas');
+      const skyCtx = skyCanvas.getContext('2d');
+      let stars = [];
+
+      function resizeSkyCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        skyCanvas.width = window.innerWidth * dpr;
+        skyCanvas.height = window.innerHeight * dpr;
+        skyCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.min(115, Math.floor((window.innerWidth * window.innerHeight) / 9500));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight * 0.8,
+          r: 0.6 + Math.random() * 1.6,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.4 + Math.random() * 1.1,
+          gold: Math.random() > 0.72
+        }));
+      }
+
+      function drawSkyLoop(t) {
+        skyCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        const sec = t * 0.001;
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          const alpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(sec * s.speed + s.phase));
+          skyCtx.beginPath();
+          skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          skyCtx.fillStyle = s.gold
+            ? `rgba(245, 218, 125, ${alpha.toFixed(3)})`
+            : `rgba(220, 245, 232, ${alpha.toFixed(3)})`;
+          skyCtx.fill();
+        }
+        requestAnimationFrame(drawSkyLoop);
+      }
+
+      window.addEventListener('resize', resizeSkyCanvas);
+      resizeSkyCanvas();
+      requestAnimationFrame(drawSkyLoop);
+
+      // ============================================================
+      // NON-OVERLAPPING SKY TOAST BANNER
+      // ============================================================
+      const skyToast = document.getElementById('skyToast');
+      const toastBadge = document.getElementById('toastBadge');
+      const toastMsg = document.getElementById('toastMsg');
+
+      function showSkyToast(message, type) {
+        if (toastHideTimer) {
+          clearTimeout(toastHideTimer);
+          toastHideTimer = null;
+        }
+        skyToast.classList.remove('visible', 'toast-swift');
+        void skyToast.offsetWidth; // trigger smooth transition
+
+        if (type === 'swift') {
+          skyToast.classList.add('toast-swift');
+          toastBadge.textContent = 'استجابة جوية فائقة';
+        } else {
+          toastBadge.textContent = 'الحماية الجوية';
+        }
+        toastMsg.textContent = message;
+        skyToast.classList.add('visible');
+
+        toastHideTimer = setTimeout(() => {
+          skyToast.classList.remove('visible', 'toast-swift');
+          toastBadge.textContent = 'الرصد السيادي';
+          toastMsg.textContent = 'الأجواء الوطنية تحت المراقبة المستمرة — #حماة_الثغور';
+          toastHideTimer = null;
+        }, 3500);
+      }
+
+      function pickRandom(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      // ============================================================
+      // LIVE SKY INTERCEPTION SYSTEM (STAGE 3)
+      // ============================================================
+      const skyFxLayer = document.getElementById('skyFxLayer');
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+
+      function createSvgEl(tag, attrs) {
+        const el = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          el.setAttribute(k, String(v));
+        }
+        return el;
+      }
+
+      function spawnShockwaveBoom(cx, cy, isLarge) {
+        const g = createSvgEl('g', {});
+        const flash = createSvgEl('circle', {
+          cx, cy, r: isLarge ? 34 : 26,
+          fill: 'url(#boomGlow)',
+          opacity: 1
+        });
+        const ring = createSvgEl('circle', {
+          cx, cy, r: 8,
+          fill: 'none',
+          stroke: '#f5da7d',
+          'stroke-width': 2.5,
+          opacity: 0.95
+        });
+        g.appendChild(flash);
+        g.appendChild(ring);
+        skyFxLayer.appendChild(g);
+
+        playInterceptionBoom();
+
+        const start = performance.now();
+        const dur = 750;
+        let id = null;
+        function step(now) {
+          const p = Math.max(0, Math.min(1, (now - start) / dur));
+          const ease = 1 - Math.pow(1 - p, 3);
+          ring.setAttribute('r', (8 + ease * (isLarge ? 68 : 48)).toFixed(1));
+          ring.setAttribute('opacity', Math.max(0, 1 - p).toFixed(2));
+          flash.setAttribute('r', ((isLarge ? 36 : 26) * (1 + ease * 0.45)).toFixed(1));
+          flash.setAttribute('opacity', Math.max(0, 1 - p * 1.15).toFixed(2));
+          if (p < 1) {
+            id = requestAnimationFrame(step);
+            activeRafs.add(id);
+          } else {
+            activeRafs.delete(id);
+            g.remove();
+          }
+        }
+        id = requestAnimationFrame(step);
+        activeRafs.add(id);
+      }
+
+      function triggerSkyShieldIntercept() {
+        const targetX = 430 + Math.random() * 240;
+        const targetY = 82 + Math.random() * 58;
+        const fromLeft = Math.random() > 0.5;
+        const threatStartX = fromLeft ? 30 : 970;
+        const threatStartY = 26 + Math.random() * 44;
+
+        // Intruding aerial object + dashed path
+        const threatTrail = createSvgEl('line', {
+          x1: threatStartX, y1: threatStartY,
+          x2: threatStartX, y2: threatStartY,
+          stroke: '#f87171', 'stroke-width': 2.2, 'stroke-dasharray': '5 4', opacity: 0.85
+        });
+        const threatHead = createSvgEl('circle', {
+          cx: threatStartX, cy: threatStartY, r: 4.5,
+          fill: '#ef4444', filter: 'url(#softGlow)'
+        });
+
+        // Ground sovereign station coordinates (296, 304)
+        const stationStartX = 296;
+        const stationStartY = 304;
+        const shieldTrail = createSvgEl('line', {
+          x1: stationStartX, y1: stationStartY,
+          x2: stationStartX, y2: stationStartY,
+          stroke: '#f5da7d', 'stroke-width': 2.4, opacity: 0.9
+        });
+        const shieldOrb = createSvgEl('circle', {
+          cx: stationStartX, cy: stationStartY, r: 4.2,
+          fill: '#22c55e', filter: 'url(#softGlow)'
+        });
+
+        skyFxLayer.appendChild(threatTrail);
+        skyFxLayer.appendChild(threatHead);
+        skyFxLayer.appendChild(shieldTrail);
+        skyFxLayer.appendChild(shieldOrb);
+
+        playInterceptorLaunch();
+
+        const start = performance.now();
+        const dur = 1150;
+        let boomDone = false;
+        let id = null;
+
+        function step(now) {
+          const p = Math.max(0, Math.min(1, (now - start) / dur));
+          const tx = threatStartX + (targetX - threatStartX) * p;
+          const ty = threatStartY + (targetY - threatStartY) * p;
+          threatHead.setAttribute('cx', tx.toFixed(1));
+          threatHead.setAttribute('cy', ty.toFixed(1));
+          threatTrail.setAttribute('x2', tx.toFixed(1));
+          threatTrail.setAttribute('y2', ty.toFixed(1));
+
+          // Sovereign shield vector catches up after initial 14%
+          const sp = Math.max(0, Math.min(1, (p - 0.14) / 0.86));
+          const easeSp = 1 - Math.pow(1 - sp, 1.4);
+          const sx = stationStartX + (targetX - stationStartX) * easeSp;
+          const sy = stationStartY + (targetY - stationStartY) * easeSp;
+          shieldOrb.setAttribute('cx', sx.toFixed(1));
+          shieldOrb.setAttribute('cy', sy.toFixed(1));
+          shieldTrail.setAttribute('x2', sx.toFixed(1));
+          shieldTrail.setAttribute('y2', sy.toFixed(1));
+
+          if (p < 1) {
+            id = requestAnimationFrame(step);
+            activeRafs.add(id);
+          } else {
+            activeRafs.delete(id);
+            threatHead.remove();
+            threatTrail.remove();
+            shieldOrb.remove();
+            shieldTrail.remove();
+            if (!boomDone) {
+              boomDone = true;
+              spawnShockwaveBoom(targetX, targetY, false);
+              showSkyToast(pickRandom(SKY_SHIELD_TOASTS), 'shield');
+            }
+          }
+        }
+        id = requestAnimationFrame(step);
+        activeRafs.add(id);
+      }
+
+      function triggerSwiftShieldPass() {
+        const rightToLeft = Math.random() > 0.45;
+        const intruderStartX = rightToLeft ? 960 : 40;
+        const intruderEndX = rightToLeft ? 540 : 460;
+        const intruderY = 178 + Math.random() * 28;
+
+        // Unauthorized aerial intrusion path SVG
+        const intruderGroup = createSvgEl('g', {});
+        const intruderBody = createSvgEl('polygon', {
+          points: rightToLeft ? '-14,0 10,-4 10,4' : '14,0 -10,-4 -10,4',
+          fill: '#fca5a5', stroke: '#ef4444', 'stroke-width': 1
+        });
+        const intruderFin = createSvgEl('line', {
+          x1: 0, y1: -9, x2: 0, y2: 9,
+          stroke: '#f87171', 'stroke-width': 2
+        });
+        intruderGroup.appendChild(intruderFin);
+        intruderGroup.appendChild(intruderBody);
+
+        // Swift sovereign aerial patrol vector SVG (symbolic golden dart)
+        const swiftStartX = rightToLeft ? -60 : 1060;
+        const swiftEndX = rightToLeft ? 1080 : -80;
+        const swiftY = intruderY - 26;
+        const swiftDir = rightToLeft ? 1 : -1;
+
+        const swiftTrail = createSvgEl('line', {
+          x1: swiftStartX, y1: swiftY, x2: swiftStartX, y2: swiftY,
+          stroke: '#f5da7d', 'stroke-width': 2.5, 'stroke-opacity': 0.55
+        });
+
+        const swiftGroup = createSvgEl('g', {});
+        const swiftShape = createSvgEl('polygon', {
+          points: swiftDir === 1
+            ? '22,0 -14,-9 -8,-2 -18,-2 -18,2 -8,2 -14,9'
+            : '-22,0 14,-9 8,-2 18,-2 18,2 8,2 14,9',
+          fill: '#f5da7d', filter: 'url(#softGlow)'
+        });
+        const swiftGlow = createSvgEl('circle', {
+          cx: swiftDir === 1 ? -19 : 19, cy: 0, r: 4, fill: '#38bdf8'
+        });
+        swiftGroup.appendChild(swiftGlow);
+        swiftGroup.appendChild(swiftShape);
+
+        skyFxLayer.appendChild(intruderGroup);
+        skyFxLayer.appendChild(swiftTrail);
+        skyFxLayer.appendChild(swiftGroup);
+
+        playSwiftPassWhoosh();
+
+        const start = performance.now();
+        const dur = 1250;
+        let neutralizedDone = false;
+        let id = null;
+
+        function step(now) {
+          const p = Math.max(0, Math.min(1, (now - start) / dur));
+          const cx = intruderStartX + (intruderEndX - intruderStartX) * Math.min(1, p * 1.45);
+          const sx = swiftStartX + (swiftEndX - swiftStartX) * p;
+
+          if (!neutralizedDone) {
+            intruderGroup.setAttribute('transform', `translate(${cx.toFixed(1)}, ${intruderY.toFixed(1)})`);
+          }
+          swiftGroup.setAttribute('transform', `translate(${sx.toFixed(1)}, ${swiftY.toFixed(1)})`);
+          swiftTrail.setAttribute('x1', (sx - swiftDir * 130).toFixed(1));
+          swiftTrail.setAttribute('x2', sx.toFixed(1));
+
+          if (!neutralizedDone && p >= 0.48) {
+            neutralizedDone = true;
+            intruderGroup.remove();
+            spawnShockwaveBoom(cx, intruderY, true);
+            showSkyToast(pickRandom(SWIFT_RESPONSE_TOASTS), 'swift');
+          }
+
+          if (p < 1) {
+            id = requestAnimationFrame(step);
+            activeRafs.add(id);
+          } else {
+            activeRafs.delete(id);
+            swiftGroup.remove();
+            swiftTrail.remove();
+            if (intruderGroup.parentNode) intruderGroup.remove();
+          }
+        }
+        id = requestAnimationFrame(step);
+        activeRafs.add(id);
+      }
+
+      function scheduleNextSkyShield() {
+        if (currentStage !== 3) return;
+        const delay = 10000 + Math.random() * 4000;
+        shieldIntervalTimer = setTimeout(() => {
+          if (currentStage === 3) {
+            triggerSkyShieldIntercept();
+            scheduleNextSkyShield();
+          }
+        }, delay);
+      }
+
+      function scheduleNextSwiftResponse() {
+        if (currentStage !== 3) return;
+        const delay = 18000 + Math.random() * 6000;
+        swiftTimer = setTimeout(() => {
+          if (currentStage === 3) {
+            triggerSwiftShieldPass();
+            scheduleNextSwiftResponse();
+          }
+        }, delay);
+      }
+
+      function stopSkyDefenseLoop() {
+        if (shieldIntervalTimer) {
+          clearTimeout(shieldIntervalTimer);
+          shieldIntervalTimer = null;
+        }
+        if (swiftTimer) {
+          clearTimeout(swiftTimer);
+          swiftTimer = null;
+        }
+      }
+
+      function startSkyDefenseLoop() {
+        stopSkyDefenseLoop();
+        // Trigger an opening sky protection event quickly so user experiences the live horizon
+        shieldIntervalTimer = setTimeout(() => {
+          if (currentStage === 3) {
+            triggerSkyShieldIntercept();
+            scheduleNextSkyShield();
+          }
+        }, 2800);
+        scheduleNextSwiftResponse();
+      }
+
+      // ============================================================
+      // MAP INTERACTION & SEQUENTIAL RIGHT HIGHLIGHT (STAGE 1)
+      // ============================================================
+      const beamLayer = document.getElementById('beamLayer');
+      const mapFlashBadge = document.getElementById('mapFlashBadge');
+      const mapFlashText = document.getElementById('mapFlashText');
+      const mapFlashLegal = document.getElementById('mapFlashLegal');
+      const SEQUENCE_KEYS = ['air', 'sea', 'land', 'cyber'];
+      let seqIdx = 0;
+      let seqBlinkTimer = null;
+
+      function updateSequentialBlink() {
+        if (currentStage !== 1) return;
+        const activeKey = SEQUENCE_KEYS[seqIdx];
+        document.querySelectorAll('.map-node').forEach((node) => {
+          node.classList.toggle('seq-highlight', node.dataset.right === activeKey);
+        });
+        seqIdx = (seqIdx + 1) % SEQUENCE_KEYS.length;
+      }
+
+      function startSequentialBlink() {
+        stopSequentialBlink();
+        seqIdx = 0;
+        updateSequentialBlink();
+        seqBlinkTimer = setInterval(updateSequentialBlink, 1250);
+      }
+
+      function stopSequentialBlink() {
+        if (seqBlinkTimer) {
+          clearInterval(seqBlinkTimer);
+          seqBlinkTimer = null;
+        }
+        document.querySelectorAll('.map-node').forEach((node) => {
+          node.classList.remove('seq-highlight');
+        });
+      }
+
+      function selectRightNode(key) {
+        const info = RIGHT_NODES[key];
+        if (!info) return;
+        unlockAndStartAudio();
+        playRadarPulse();
+
+        document.querySelectorAll('.map-node').forEach((node) => {
+          node.classList.toggle('is-selected', node.dataset.right === key);
+        });
+
+        beamLayer.innerHTML = '';
+        const beam = createSvgEl('line', {
+          x1: info.x1, y1: info.y1, x2: info.x2, y2: info.y2,
+          stroke: '#f5da7d', 'stroke-width': 2.6, class: 'domain-beam',
+          filter: 'url(#softGlow)'
+        });
+        const anchorDot = createSvgEl('circle', {
+          cx: info.x2, cy: info.y2, r: 6,
+          fill: '#22c55e', stroke: '#f5da7d', 'stroke-width': 2
+        });
+        beamLayer.appendChild(beam);
+        beamLayer.appendChild(anchorDot);
+
+        mapFlashBadge.textContent = `${info.title} ← ${info.guard}`;
+        mapFlashText.textContent = info.desc;
+        mapFlashLegal.textContent = info.legal;
+      }
+
+      document.querySelectorAll('.map-node[data-right]').forEach((el) => {
+        el.addEventListener('click', () => selectRightNode(el.dataset.right));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectRightNode(el.dataset.right);
+          }
+        });
+      });
+
+      startSequentialBlink();
+
+      // ============================================================
+      // STAGE NAVIGATION & CHALLENGES
+      // ============================================================
+      function setStage(stageNum) {
+        currentStage = stageNum;
+        document.querySelectorAll('.stage-panel').forEach((p, i) => {
+          p.classList.toggle('active', i + 1 === stageNum);
+        });
+
+        document.body.classList.toggle('mode-alarm', stageNum === 2);
+        document.body.classList.toggle('stage-defense', stageNum === 3);
+        document.body.classList.toggle('mode-sovereign', stageNum >= 4);
+        document.getElementById('mapFlashCard').style.display = stageNum === 1 ? 'flex' : 'none';
+
+        if (stageNum === 1) {
+          startSequentialBlink();
+        } else {
+          stopSequentialBlink();
+        }
+
+        if (stageNum === 3) {
+          skyToast.classList.remove('visible', 'toast-swift');
+          toastBadge.textContent = 'الرصد السيادي';
+          toastMsg.textContent = 'منظومة الرصد والحماية الجوية في حالة تأهّب لصون المجال الجوي فوقك...';
+          startSkyDefenseLoop();
+        } else {
+          stopSkyDefenseLoop();
+        }
+      }
+
+      document.getElementById('toStage2Btn').addEventListener('click', () => {
+        unlockAndStartAudio();
+        playAlarmPulse();
+        beamLayer.innerHTML = '';
+        setStage(2);
+      });
+
+      document.getElementById('toStage3Btn').addEventListener('click', () => {
+        unlockAndStartAudio();
+        playRadarPulse();
+        currentChallengeIdx = 0;
+        renderChallenge();
+        setStage(3);
+      });
+
+      function renderChallenge() {
+        const ch = CHALLENGES[currentChallengeIdx];
+        challengeLocked = false;
+        document.getElementById('progressLabel').textContent = `الركن ${currentChallengeIdx + 1} من ${CHALLENGES.length}`;
+
+        document.querySelectorAll('.progress-step').forEach((el, idx) => {
+          el.classList.toggle('done', idx < currentChallengeIdx);
+          el.classList.toggle('current', idx === currentChallengeIdx);
+        });
+
+        document.getElementById('challengeDomainTag').textContent = ch.domain;
+        document.getElementById('challengeSituation').textContent = ch.situation;
+        document.getElementById('challengeQuestion').textContent = ch.question;
+
+        const fb = document.getElementById('challengeFeedback');
+        fb.className = 'feedback-box';
+        fb.textContent = '';
+
+        const list = document.getElementById('optionsList');
+        list.innerHTML = '';
+        const letters = ['أ', 'ب', 'ج'];
+        ch.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.innerHTML = `<span class="option-idx">${letters[idx]}</span><span>${opt.text}</span>`;
+          btn.addEventListener('click', () => handleOptionPick(btn, opt, ch));
+          list.appendChild(btn);
+        });
+      }
+
+      function handleOptionPick(btn, opt, ch) {
+        if (challengeLocked) return;
+        unlockAndStartAudio();
+        const fb = document.getElementById('challengeFeedback');
+
+        if (!opt.correct) {
+          btn.classList.remove('wrong');
+          void btn.offsetWidth;
+          btn.classList.add('wrong');
+          playErrorTone();
+          fb.className = 'feedback-box show hint';
+          fb.textContent = ch.hint;
+          return;
+        }
+
+        challengeLocked = true;
+        btn.classList.add('correct');
+        document.querySelectorAll('#optionsList .option-btn').forEach((b) => { b.disabled = true; });
+        playSuccessChime();
+
+        document.getElementById(ch.shieldId).classList.add('active');
+        fb.className = 'feedback-box show success';
+        fb.textContent = ch.success;
+
+        // Celebrate with live protection pulse on completion
+        if (currentChallengeIdx === 0) {
+          triggerSkyShieldIntercept();
+        } else if (currentChallengeIdx === 2) {
+          triggerSwiftShieldPass();
+        }
+
+        setTimeout(() => {
+          if (currentChallengeIdx < CHALLENGES.length - 1) {
+            currentChallengeIdx++;
+            renderChallenge();
+          } else {
+            document.getElementById('goldenDome').classList.add('active');
+            document.querySelectorAll('.progress-step').forEach((el) => {
+              el.classList.remove('current');
+              el.classList.add('done');
+            });
+            enterStage4();
+          }
+        }, 2000);
+      }
+
+      function enterStage4() {
+        setStage(4);
+        playMajesticResolveChord();
+        const lines = document.querySelectorAll('#stage4 .stagger-line');
+        const ctaWrap = document.getElementById('stage4CtaWrap');
+        lines.forEach((l) => l.classList.remove('visible'));
+        ctaWrap.style.opacity = '0';
+
+        lines.forEach((line) => {
+          const delay = Number(line.dataset.delay || 0);
+          setTimeout(() => line.classList.add('visible'), delay);
+        });
+
+        setTimeout(() => {
+          ctaWrap.style.opacity = '1';
+        }, 2550);
+      }
+
+      document.getElementById('toStage5Btn').addEventListener('click', () => {
+        playRadarPulse();
+        setStage(5);
+      });
+
+      // ============================================================
+      // STAGE 5: GOLDEN RULE CARD MAKER & CANVAS EXPORT (1080x1350)
+      // ============================================================
+      const maximChoicesEl = document.getElementById('maximChoices');
+      const userNameInput = document.getElementById('userNameInput');
+      const previewMaximTitle = document.getElementById('previewMaximTitle');
+      const previewMaximBody = document.getElementById('previewMaximBody');
+      const previewUserName = document.getElementById('previewUserName');
+
+      function renderRuleChoices() {
+        maximChoicesEl.innerHTML = '';
+        GOLDEN_RULES.forEach((rule) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'maxim-btn' + (rule.id === selectedRuleIdx ? ' active' : '');
+          btn.innerHTML = `<strong>${rule.title}</strong><span>${rule.quote}</span>`;
+          btn.addEventListener('click', () => {
+            selectedRuleIdx = rule.id;
+            playRadarPulse();
+            renderRuleChoices();
+            updateCardPreview();
+          });
+          maximChoicesEl.appendChild(btn);
+        });
+      }
+
+      function updateCardPreview() {
+        const rule = GOLDEN_RULES[selectedRuleIdx];
+        const rawName = userNameInput.value.trim();
+        previewMaximTitle.textContent = rule.title;
+        previewMaximBody.textContent = rule.quote;
+        previewUserName.textContent = rawName ? `مُهدى من: ${rawName}` : 'وثيقة ولاءٍ وانتماء سيادي';
+      }
+
+      userNameInput.addEventListener('input', updateCardPreview);
+      renderRuleChoices();
+      updateCardPreview();
+
+      function wrapRtlText(ctx, text, maxWidth) {
+        const words = text.split(/\s+/);
+        const lines = [];
+        let line = '';
+        for (const word of words) {
+          const test = line ? `${line} ${word}` : word;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            lines.push(line);
+            line = word;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      document.getElementById('downloadPngBtn').addEventListener('click', async () => {
+        playSuccessChime();
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+
+        const W = 1080;
+        const H = 1350;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Background gradient
+        const bg = ctx.createRadialGradient(W / 2, 220, 60, W / 2, H / 2, 900);
+        bg.addColorStop(0, '#0c4d39');
+        bg.addColorStop(0.55, '#05261c');
+        bg.addColorStop(1, '#02120d');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle sovereign stars
+        for (let i = 0; i < 65; i++) {
+          const sx = ((i * 197) % (W - 80)) + 40;
+          const sy = ((i * 131) % 520) + 40;
+          ctx.beginPath();
+          ctx.arc(sx, sy, (i % 3) + 1, 0, Math.PI * 2);
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(245, 218, 125, 0.35)' : 'rgba(255, 255, 255, 0.25)';
+          ctx.fill();
+        }
+
+        // Sovereign Golden Dome Illustration at bottom-behind
+        ctx.save();
+        ctx.strokeStyle = 'rgba(212, 175, 55, 0.26)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(W / 2, 1080, 410, Math.PI, 0, false);
+        ctx.stroke();
+        ctx.restore();
+
+        // Double Golden Frame
+        ctx.strokeStyle = '#d4af37';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(46, 46, W - 92, H - 92);
+        ctx.strokeStyle = 'rgba(245, 218, 125, 0.4)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(66, 66, W - 132, H - 132);
+
+        // Configure RTL text
+        ctx.direction = 'rtl';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        // Kicker
+        ctx.fillStyle = '#22c55e';
+        ctx.font = '700 30px "IBM Plex Sans Arabic", sans-serif';
+        ctx.fillText('حماة الثغور', W / 2, 165);
+
+        // Main Card Header
+        const rule = GOLDEN_RULES[selectedRuleIdx];
+        ctx.fillStyle = '#f5da7d';
+        ctx.font = '700 46px "Amiri", serif';
+        ctx.fillText(rule.title, W / 2, 260);
+
+        // Divider Line
+        const divGrad = ctx.createLinearGradient(280, 0, W - 280, 0);
+        divGrad.addColorStop(0, 'transparent');
+        divGrad.addColorStop(0.5, '#d4af37');
+        divGrad.addColorStop(1, 'transparent');
+        ctx.fillStyle = divGrad;
+        ctx.fillRect(280, 325, W - 560, 3);
+
+        // Quote Wrapped Lines
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 54px "Amiri", serif';
+        const wrapped = wrapRtlText(ctx, rule.quote, 820);
+        const lineHeight = 96;
+        const blockStartY = 620 - ((wrapped.length - 1) * lineHeight) / 2;
+        wrapped.forEach((ln, idx) => {
+          ctx.fillText(ln, W / 2, blockStartY + idx * lineHeight);
+        });
+
+        // Bottom Attribution
+        ctx.fillStyle = divGrad;
+        ctx.fillRect(340, 960, W - 680, 3);
+
+        const rawName = userNameInput.value.trim();
+        ctx.fillStyle = '#e5efe9';
+        ctx.font = '600 34px "IBM Plex Sans Arabic", sans-serif';
+        ctx.fillText(rawName ? `مُهدى من: ${rawName}` : 'وثيقة ولاءٍ وانتماء سيادي', W / 2, 1040);
+
+        ctx.fillStyle = '#f5da7d';
+        ctx.font = '700 46px "IBM Plex Sans Arabic", sans-serif';
+        ctx.fillText('#حماة_الثغور', W / 2, 1130);
+
+        ctx.fillStyle = 'rgba(182, 207, 195, 0.72)';
+        ctx.font = '400 22px "IBM Plex Sans Arabic", sans-serif';
+        ctx.fillText('Hadi Alqahtani ©', W / 2, 1225);
+
+        const link = document.createElement('a');
+        link.download = 'sovereignty-card-humaat-althughoor.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      });
+
+      document.getElementById('restartBtn').addEventListener('click', () => {
+        playRadarPulse();
+        currentChallengeIdx = 0;
+        document.querySelectorAll('.shield-layer, #goldenDome').forEach((el) => el.classList.remove('active'));
+        document.querySelectorAll('.map-node').forEach((el) => el.classList.remove('is-selected'));
+        beamLayer.innerHTML = '';
+        mapFlashBadge.textContent = 'نطاق السيادة';
+        mapFlashText.textContent = 'اضغط على أي حقٍّ يومي داخل الخريطة لتكشف الثغر والمستند النظامي الذي يصونه الآن.';
+        mapFlashLegal.textContent = 'المرجع العام: المادة (36) من النظام الأساسي للحكم — «توفر الدولة الأمن لجميع مواطنيها والمقيمين على إقليمها...»';
+        setStage(1);
+      });
+
+      // Official Legal Sources Modal Controls
+      const legalModalBackdrop = document.getElementById('legalModalBackdrop');
+      function openLegalModal() {
+        playRadarPulse();
+        legalModalBackdrop.classList.add('open');
+      }
+      function closeLegalModal() {
+        legalModalBackdrop.classList.remove('open');
+      }
+      document.getElementById('openSourcesBtn').addEventListener('click', openLegalModal);
+      document.getElementById('footerSourcesBtn').addEventListener('click', openLegalModal);
+      document.getElementById('legalModalClose').addEventListener('click', closeLegalModal);
+      legalModalBackdrop.addEventListener('click', (e) => {
+        if (e.target === legalModalBackdrop) closeLegalModal();
+      });
+
+      // ============================================================
+      // AUDIO CONTROLS & POPOVER EVENTS
+      // ============================================================
+      const audioToggleBtn = document.getElementById('audioToggleBtn');
+      const audioIcon = document.getElementById('audioIcon');
+      const audioLabel = document.getElementById('audioLabel');
+      const audioSettingsBtn = document.getElementById('audioSettingsBtn');
+      const audioPopover = document.getElementById('audioPopover');
+
+      audioToggleBtn.addEventListener('click', () => {
+        ensureAudioContext();
+        audioState.muted = !audioState.muted;
+        audioToggleBtn.classList.toggle('is-muted', audioState.muted);
+        audioIcon.textContent = audioState.muted ? '🔇' : '🔊';
+        audioLabel.textContent = audioState.muted ? 'الصوت مكتوم' : 'الصوت مفعّل';
+        applyAudioVolumes();
+        if (!audioState.muted) {
+          startBackgroundAudio();
+          playRadarPulse();
+        }
+      });
+
+      audioSettingsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        audioPopover.classList.toggle('open');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.audio-shell')) {
+          audioPopover.classList.remove('open');
+        }
+      });
+
+      document.getElementById('masterVol').addEventListener('input', (e) => {
+        audioState.masterVol = Number(e.target.value) / 100;
+        document.getElementById('masterVal').textContent = `${e.target.value}%`;
+        applyAudioVolumes();
+      });
+
+      document.getElementById('musicVol').addEventListener('input', (e) => {
+        audioState.musicVol = Number(e.target.value) / 100;
+        document.getElementById('musicVal').textContent = `${e.target.value}%`;
+        applyAudioVolumes();
+      });
+
+      document.getElementById('sfxVol').addEventListener('input', (e) => {
+        audioState.sfxVol = Number(e.target.value) / 100;
+        document.getElementById('sfxVal').textContent = `${e.target.value}%`;
+        applyAudioVolumes();
+      });
+    })();
+  </script>
+</body>
+</html>
